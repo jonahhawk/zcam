@@ -1,0 +1,86 @@
+{
+  "id": "ev_20b505cc670a2905db15f93e55ed1506b3039161c05d0da20391272c26452283",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 60,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "(FeedsSpeedsRecord|SurfaceSpeed|ChipLoad|FeedPerTooth|PercentStepover|StepoverPercent|ClearancePlane|SafeHeight|RapidPlane|CutDepth|StepDownDist)"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x180a1c728",
+        "references": [
+          {
+            "from": "0x18062bdd8",
+            "function": "sub_18062bb30"
+          }
+        ],
+        "section": ".rdata",
+        "text": "FeedsSpeedsRecord"
+      },
+      {
+        "address": "0x180a20a18",
+        "references": [
+          {
+            "from": "0x1806a551f",
+            "function": "sub_1806a5170"
+          }
+        ],
+        "section": ".rdata",
+        "text": "ConstantSurfaceSpeed"
+      },
+      {
+        "address": "0x180c09560",
+        "references": [
+          {
+            "from": "0x1800e272e",
+            "function": "sub_1800e24f0"
+          },
+          {
+            "from": "0x1800e3493",
+            "function": "sub_1800e3290"
+          }
+        ],
+        "section": ".data",
+        "text": "CutDepth"
+      },
+      {
+        "address": "0x180c181e8",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVC5AxisClearancePlaneDlg@@"
+      }
+    ],
+    "total": 4
+  },
+  "summary": "4 strings match \"(FeedsSpeedsRecord|SurfaceSpeed|ChipLoad|FeedPerTooth|PercentStepover|StepoverPercent|ClearancePlane|SafeHeight|RapidPlane|CutDepth|StepDownDist)\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 4,
+    "total": 4
+  },
+  "locations": [],
+  "links": []
+}

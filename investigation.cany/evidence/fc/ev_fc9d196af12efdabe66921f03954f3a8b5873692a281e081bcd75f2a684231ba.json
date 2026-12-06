@@ -1,0 +1,46 @@
+{
+  "id": "ev_fc9d196af12efdabe66921f03954f3a8b5873692a281e081bcd75f2a684231ba",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_data_show",
+  "params": {
+    "address": "0x180a00f48",
+    "type": "f32"
+  },
+  "result": {
+    "address": "0x180a00f48",
+    "name": null,
+    "references_to": 2,
+    "section": ".rdata",
+    "type": "f32",
+    "value": "0.25"
+  },
+  "summary": "0x180a00f48 looks like f32.",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "no_type_recovery",
+      "message": "the clean-room engine doesn't recover declared types; this reads the bytes and infers what they look like"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x180a00f48"
+    }
+  ],
+  "links": []
+}

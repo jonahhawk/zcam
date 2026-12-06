@@ -1,0 +1,290 @@
+{
+  "id": "ev_e9d022368f61a701402c38ba41e2c143ac236999b9e3149d2988b90535c547a1",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 60,
+    "mode": "literal",
+    "offset": 0,
+    "pattern": "Pocketing"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1809b8518",
+        "references": [
+          {
+            "from": "0x1809b80f8",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "C4AxisProjectionPocketingCutLevels"
+      },
+      {
+        "address": "0x1809e6af0",
+        "references": [
+          {
+            "from": "0x1809e66e0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CHolePocketingPage"
+      },
+      {
+        "address": "0x1809e6ef8",
+        "references": [
+          {
+            "from": "0x1809e6b08",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CHolePocketingEngRet"
+      },
+      {
+        "address": "0x1809e7458",
+        "references": [
+          {
+            "from": "0x1809e7030",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CHolePocketingPageFeatures"
+      },
+      {
+        "address": "0x180a27c90",
+        "references": [
+          {
+            "from": "0x180781643",
+            "function": "sub_1807815e0"
+          },
+          {
+            "from": "0x1807816a4",
+            "function": "sub_180781674"
+          },
+          {
+            "from": "0x18078187b",
+            "function": "sub_1807816b7"
+          },
+          {
+            "from": "0x180781a3a",
+            "function": "sub_1807818d0"
+          },
+          {
+            "from": "0x180781ff4",
+            "function": "sub_180781ae3"
+          },
+          {
+            "from": "0x180782097",
+            "function": "sub_180781ae3"
+          },
+          {
+            "from": "0x180782141",
+            "function": "sub_1807820c0"
+          },
+          {
+            "from": "0x1807821b4",
+            "function": "sub_1807820c0"
+          },
+          {
+            "from": "0x180782270",
+            "function": "sub_180782216"
+          },
+          {
+            "from": "0x1807822a6",
+            "function": "sub_180782216"
+          },
+          {
+            "from": "0x1807822f9",
+            "function": "sub_180782216"
+          },
+          {
+            "from": "0x18078233b",
+            "function": "sub_180782216"
+          },
+          {
+            "from": "0x1807827c6",
+            "function": "sub_18078234e"
+          },
+          {
+            "from": "0x1807828f5",
+            "function": "sub_180782890"
+          },
+          {
+            "from": "0x180782944",
+            "function": "sub_18078290e"
+          },
+          {
+            "from": "0x180782e04",
+            "function": "sub_18078295d"
+          },
+          {
+            "from": "0x180783000",
+            "function": "sub_180782e70"
+          },
+          {
+            "from": "0x180783474",
+            "function": "sub_180783040"
+          },
+          {
+            "from": "0x180783567",
+            "function": "sub_1807834b0"
+          },
+          {
+            "from": "0x1807835a0",
+            "function": "sub_1807834b0"
+          },
+          {
+            "from": "0x1807838e0",
+            "function": "sub_1807835c0"
+          },
+          {
+            "from": "0x180783a45",
+            "function": "sub_1807835c0"
+          },
+          {
+            "from": "0x180783a77",
+            "function": "sub_1807835c0"
+          },
+          {
+            "from": "0x180783ba9",
+            "function": "sub_180783ad0"
+          },
+          {
+            "from": "0x180783bde",
+            "function": "sub_180783ad0"
+          },
+          {
+            "from": "0x18078428e",
+            "function": "sub_180783cee"
+          },
+          {
+            "from": "0x180784674",
+            "function": "sub_180783cee"
+          },
+          {
+            "from": "0x18078482d",
+            "function": "sub_180784827"
+          },
+          {
+            "from": "0x18078494a",
+            "function": "sub_180784850"
+          },
+          {
+            "from": "0x1807849d6",
+            "function": "sub_180784850"
+          },
+          {
+            "from": "0x180784d3f",
+            "function": "sub_180784a30"
+          },
+          {
+            "from": "0x180784df3",
+            "function": "sub_180784da1"
+          }
+        ],
+        "section": ".rdata",
+        "text": "e:\\jenkins\\mecsoft2023\\vappcore\\vappcoresource\\src\\tracepocketing.cpp"
+      },
+      {
+        "address": "0x180a288e0",
+        "references": [
+          {
+            "from": "0x1807b28bf",
+            "function": "sub_1807b27a0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Hole Pocketing        ***********************************"
+      },
+      {
+        "address": "0x180a28970",
+        "references": [
+          {
+            "from": "0x1807b3f68",
+            "function": "sub_1807b27a0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Ending Hole Pocketing     ***********************************"
+      },
+      {
+        "address": "0x180a2d5e0",
+        "references": [
+          {
+            "from": "0x180809350",
+            "function": "sub_1808092ed"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Projection Pocketing  ***********************************"
+      },
+      {
+        "address": "0x180a2d680",
+        "references": [
+          {
+            "from": "0x180809e9d",
+            "function": "sub_1808092ed"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Ending 4th Axis Projection Pocketing  ***********************************"
+      },
+      {
+        "address": "0x180c152f0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVC4AxisProjectionPocketingCutLevels@@"
+      },
+      {
+        "address": "0x180c16c98",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCHolePocketingPage@@"
+      },
+      {
+        "address": "0x180c16cc8",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCHolePocketingEngRet@@"
+      },
+      {
+        "address": "0x180c16cf8",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCHolePocketingPageFeatures@@"
+      }
+    ],
+    "total": 13
+  },
+  "summary": "13 strings match \"Pocketing\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 13,
+    "total": 13
+  },
+  "locations": [],
+  "links": []
+}

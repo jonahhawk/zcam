@@ -1,0 +1,15 @@
+{
+  "id": "unk_615350ad0d4daa60",
+  "revision": 2,
+  "question": "Default stepover %, step-down and clearance height for each 2½/3-axis operation",
+  "severity": "medium",
+  "domain": "mechanics",
+  "status": "blocked",
+  "probes": [
+    "Decode the binary .vkb knowledge-base format (Defaults/AvailableHoleMOpsMM.vkb, FeatureBasedMachiningKBs/DefaultAFM_MM.vkb)",
+    "Find the constructor of CProfileParams / pocket params and read the doubles it stores"
+  ],
+  "evidence_for": [],
+  "evidence_against": [],
+  "resolution": "Not found: the defaults live in binary job/knowledge-base files (.vcp/.vkb) and operation constructors, not in strings or the registry. Used estimates instead (facing 70 %, pocket/rough 50 %, finish 10 % of tool; step-down 2–3 mm; clearance stock top + 5 mm), all editable per operation and marked estimated in mechanics.json."
+}

@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Calls the engine the same way the Rhino plug-in does, without Rhino. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../CamEngine.cs" />
+  </ItemGroup>
+  <Target Name="CopyEngine" AfterTargets="Build">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)../../target/release/zcam_core.dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

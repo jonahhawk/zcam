@@ -1,0 +1,311 @@
+{
+  "id": "ev_674b8a4ea9b2308ccd15ab4ede00197438205ab7ca7924814f4d3099d22443b7",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": true,
+    "limit": 80,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "(Stepover|StepDown|Step Down|ToolDia|Tolerance|Stock$|BoxStock|LeaveStock|RoughDepth|TotalCutDepth)"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x180967ab0",
+        "references": [
+          {
+            "from": "0x18019c551",
+            "function": "sub_18019c400"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Stock"
+      },
+      {
+        "address": "0x1809bb290",
+        "references": [
+          {
+            "from": "0x1809baea0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CProfileParamsStepover"
+      },
+      {
+        "address": "0x180bc2b96",
+        "references": [],
+        "section": ".rdata",
+        "text": "?SetSewingTolerance@IwSew@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bce924",
+        "references": [],
+        "section": ".rdata",
+        "text": "LiViSolidSetVisualTolerance"
+      },
+      {
+        "address": "0x180bce942",
+        "references": [],
+        "section": ".rdata",
+        "text": "LiViSolidSetFacetTolerance"
+      },
+      {
+        "address": "0x180bcff38",
+        "references": [],
+        "section": ".rdata",
+        "text": ".@?SetCheckSurfTolerance@mwCollCtrlOpParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd04ab",
+        "references": [],
+        "section": ".rdata",
+        "text": "??SetArcDiaOverToolDia@mwLeadParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd1414",
+        "references": [],
+        "section": ".rdata",
+        "text": "AA?SetCutTolerance@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd14ba",
+        "references": [],
+        "section": ".rdata",
+        "text": "\tF?SetMaxStepoverDistance@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd1c6e",
+        "references": [],
+        "section": ".rdata",
+        "text": "HB?SetDesiredStepover@mw5axParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd287f",
+        "references": [],
+        "section": ".rdata",
+        "text": "J?SetStockTolerance@mwTriangleMeshBasedTpCalcParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd3dd6",
+        "references": [],
+        "section": ".rdata",
+        "text": "??4ON_3dmUnitsAndTolerances@@QEAAAEAV0@AEBV0@@Z"
+      },
+      {
+        "address": "0x180bd3e08",
+        "references": [],
+        "section": ".rdata",
+        "text": "??0ON_3dmUnitsAndTolerances@@QEAA@AEBV0@@Z"
+      },
+      {
+        "address": "0x180bd3e36",
+        "references": [],
+        "section": ".rdata",
+        "text": "??1ON_3dmUnitsAndTolerances@@QEAA@XZ"
+      },
+      {
+        "address": "0x180bd3e5e",
+        "references": [],
+        "section": ".rdata",
+        "text": "??0ON_3dmUnitsAndTolerances@@QEAA@XZ"
+      },
+      {
+        "address": "0x180bd5a1d",
+        "references": [],
+        "section": ".rdata",
+        "text": "@?UnitsAndTolerances@CRhinoDocProperties@@QEBAAEBVON_3dmUnitsAndTolerances@@XZ"
+      },
+      {
+        "address": "0x180bdb2b0",
+        "references": [],
+        "section": ".rdata",
+        "text": "?TestAgainstTolerances@IwSurfaceCache@@UEAAJPEAVIwTree@@PEAVIwTreeNode@@AEAHAEAW4IwSurfParamType@@@Z"
+      },
+      {
+        "address": "0x180bdb318",
+        "references": [],
+        "section": ".rdata",
+        "text": "?SubdivideToTolerancesFast@IwSurfaceCache@@UEAAJPEAVIwTree@@PEAVIwTreeNode@@AEAVIwCubicBezierSurface@@@Z"
+      },
+      {
+        "address": "0x180bdb384",
+        "references": [],
+        "section": ".rdata",
+        "text": "?SubdivideToTolerances@IwSurfaceCache@@UEAAJPEAVIwTree@@PEAVIwTreeNode@@@Z"
+      },
+      {
+        "address": "0x180bf3009",
+        "references": [],
+        "section": ".rdata",
+        "text": "??GetParameterTolerance@ON_Curve@@UEBA_NNPEAN0@Z"
+      },
+      {
+        "address": "0x180bf5f15",
+        "references": [],
+        "section": ".rdata",
+        "text": "k?SetTolerance@ON_MeshParameters@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bf646c",
+        "references": [],
+        "section": ".rdata",
+        "text": "Rj?SetMinimumTolerance@ON_MeshParameters@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bf64a0",
+        "references": [],
+        "section": ".rdata",
+        "text": "2k?SetRelativeTolerance@ON_MeshParameters@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bfb268",
+        "references": [
+          {
+            "from": "0x18021e631",
+            "function": "sub_18021e3b0"
+          },
+          {
+            "from": "0x18021eb11",
+            "function": "sub_18021e890"
+          },
+          {
+            "from": "0x18021effa",
+            "function": "sub_18021ed70"
+          }
+        ],
+        "section": ".data",
+        "text": "RasvecToleranceEng"
+      },
+      {
+        "address": "0x180bfb290",
+        "references": [
+          {
+            "from": "0x18021e694",
+            "function": "sub_18021e3b0"
+          },
+          {
+            "from": "0x18021eb74",
+            "function": "sub_18021e890"
+          },
+          {
+            "from": "0x18021f04a",
+            "function": "sub_18021ed70"
+          }
+        ],
+        "section": ".data",
+        "text": "RasvecToleranceMet"
+      },
+      {
+        "address": "0x180bfdc68",
+        "references": [
+          {
+            "from": "0x18044dba7",
+            "function": "sub_18044cb20"
+          },
+          {
+            "from": "0x18044fce8",
+            "function": "sub_18044eb20"
+          },
+          {
+            "from": "0x180452359",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x1804567ba",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "HideSimulationStock"
+      },
+      {
+        "address": "0x180bfdc90",
+        "references": [
+          {
+            "from": "0x18044dbd6",
+            "function": "sub_18044cb20"
+          },
+          {
+            "from": "0x18044fd17",
+            "function": "sub_18044eb20"
+          },
+          {
+            "from": "0x180452388",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x1804567d9",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "HideNonSimulationStock"
+      },
+      {
+        "address": "0x180bfe448",
+        "references": [
+          {
+            "from": "0x180452908",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x180456c62",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "AlignMachineToStock"
+      },
+      {
+        "address": "0x180bffa90",
+        "references": [
+          {
+            "from": "0x18046487e",
+            "function": "sub_180464680"
+          },
+          {
+            "from": "0x18046af45",
+            "function": "sub_18046ad20"
+          }
+        ],
+        "section": ".data",
+        "text": "ToolDiameter"
+      },
+      {
+        "address": "0x180c15468",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCProfileParamsStepover@@"
+      }
+    ],
+    "total": 30
+  },
+  "summary": "30 strings match \"(Stepover|StepDown|Step Down|ToolDia|Tolerance|Stock$|BoxStock|LeaveStock|RoughDepth|TotalCutDepth)\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 30,
+    "total": 30
+  },
+  "locations": [],
+  "links": []
+}

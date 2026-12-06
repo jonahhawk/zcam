@@ -1,0 +1,390 @@
+{
+  "id": "ev_d90a162304b6669ddc03839847ab63eae772b706fb18afd91892dc7efa611c62",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 40,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "(RPM|SFM|m/min|Surface Speed|Feed per Tooth|Chip)"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x18095a050",
+        "references": [
+          {
+            "from": "0x180142767",
+            "function": "sub_180142610"
+          }
+        ],
+        "section": ".rdata",
+        "text": "%s | %s | #%d | RPM: %d | F: %.2g"
+      },
+      {
+        "address": "0x18097a9b8",
+        "references": [
+          {
+            "from": "0x18021422c",
+            "function": "sub_1802141b0"
+          },
+          {
+            "from": "0x1802144f4",
+            "function": "sub_1802144b0"
+          },
+          {
+            "from": "0x1803d9973",
+            "function": "sub_1803d96f0"
+          },
+          {
+            "from": "0x1803f73b0",
+            "function": "sub_1803f7120"
+          },
+          {
+            "from": "0x18062aae5",
+            "function": "sub_18062aad0"
+          },
+          {
+            "from": "0x18062acf5",
+            "function": "sub_18062ace0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "mm/min"
+      },
+      {
+        "address": "0x180980448",
+        "references": [
+          {
+            "from": "0x18023d8a7",
+            "function": "sub_18023d5c0"
+          }
+        ],
+        "section": ".rdata",
+        "text": " mm/min"
+      },
+      {
+        "address": "0x180980458",
+        "references": [
+          {
+            "from": "0x18023d911",
+            "function": "sub_18023d5c0"
+          }
+        ],
+        "section": ".rdata",
+        "text": " RPM"
+      },
+      {
+        "address": "0x1809b1710",
+        "references": [
+          {
+            "from": "0x1802d6b3f",
+            "function": "sub_1802d6690"
+          },
+          {
+            "from": "0x180375455",
+            "function": "sub_180375000"
+          },
+          {
+            "from": "0x1803c4065",
+            "function": "sub_1803c3ba0"
+          },
+          {
+            "from": "0x1803d9945",
+            "function": "sub_1803d96f0"
+          },
+          {
+            "from": "0x1803da53d",
+            "function": "sub_1803da220"
+          },
+          {
+            "from": "0x1803daaf8",
+            "function": "sub_1803da8d0"
+          },
+          {
+            "from": "0x1803f7375",
+            "function": "sub_1803f7120"
+          },
+          {
+            "from": "0x1803f7ccc",
+            "function": "sub_1803f79b0"
+          },
+          {
+            "from": "0x1803f8265",
+            "function": "sub_1803f8050"
+          },
+          {
+            "from": "0x18062aba5",
+            "function": "sub_18062aad0"
+          },
+          {
+            "from": "0x18062adb5",
+            "function": "sub_18062ace0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "m/min"
+      },
+      {
+        "address": "0x180a130c0",
+        "references": [
+          {
+            "from": "0x18049b785",
+            "function": "sub_18049b6e9"
+          }
+        ],
+        "section": ".rdata",
+        "text": "%s | #%d | Dia:%.3f, CRad:%.3f, Taper:%.1f deg | RPM: %d | F: %.1f"
+      },
+      {
+        "address": "0x180a13150",
+        "references": [
+          {
+            "from": "0x18049b834",
+            "function": "sub_18049b7d7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "%s | #%d | Dia:%.3f, Tip Angle:%.1f deg | RPM: %d | F: %.1f"
+      },
+      {
+        "address": "0x180a131d0",
+        "references": [
+          {
+            "from": "0x18049b8aa",
+            "function": "sub_18049b7d7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "%s | #%d | Rad:%.3f, Tip Angle:%.1f deg | RPM: %d | F: %.1f"
+      },
+      {
+        "address": "0x180a16510",
+        "references": [
+          {
+            "from": "0x180517ad8",
+            "function": "sub_180516de0"
+          },
+          {
+            "from": "0x1805f7217",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "CSS,%d,CLW,MAXRPM,%d"
+      },
+      {
+        "address": "0x180a16540",
+        "references": [
+          {
+            "from": "0x180517b43",
+            "function": "sub_180516de0"
+          },
+          {
+            "from": "0x1805f72e1",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%d,CLW,MAXRPM,%d"
+      },
+      {
+        "address": "0x180a16570",
+        "references": [
+          {
+            "from": "0x180517b90",
+            "function": "sub_180516de0"
+          },
+          {
+            "from": "0x1805f7354",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%d,CLW"
+      },
+      {
+        "address": "0x180a16a98",
+        "references": [
+          {
+            "from": "0x180531e56",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/CSS,%d,CCLW,MAXRPM,%d\n"
+      },
+      {
+        "address": "0x180a16ad8",
+        "references": [
+          {
+            "from": "0x180531e4d",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/CSS,%d,CLW,MAXRPM,%d\n"
+      },
+      {
+        "address": "0x180a16b18",
+        "references": [
+          {
+            "from": "0x180531ea6",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/RPM,%d,CCLW,MAXRPM,%d\n"
+      },
+      {
+        "address": "0x180a16b58",
+        "references": [
+          {
+            "from": "0x180531e9d",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/RPM,%d,CLW,MAXRPM,%d\n"
+      },
+      {
+        "address": "0x180a16b98",
+        "references": [
+          {
+            "from": "0x180531eee",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/RPM,%d,CCLW\n"
+      },
+      {
+        "address": "0x180a16bc0",
+        "references": [
+          {
+            "from": "0x180531ed7",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDL/RPM,%d,CLW\n"
+      },
+      {
+        "address": "0x180a1b930",
+        "references": [
+          {
+            "from": "0x1805f7220",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "CSS,%d,CCLW,MAXRPM,%d"
+      },
+      {
+        "address": "0x180a1b960",
+        "references": [
+          {
+            "from": "0x1805f72ea",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%d,CCLW,MAXRPM,%d"
+      },
+      {
+        "address": "0x180a1b990",
+        "references": [
+          {
+            "from": "0x1805f735d",
+            "function": "sub_1805f4f4e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%d,CCLW"
+      },
+      {
+        "address": "0x180a20f88",
+        "references": [
+          {
+            "from": "0x1806a0ab6",
+            "function": "sub_1806a0990"
+          }
+        ],
+        "section": ".rdata",
+        "text": "BreakChip"
+      },
+      {
+        "address": "0x180a21510",
+        "references": [
+          {
+            "from": "0x1806a1604",
+            "function": "sub_1806a1578"
+          }
+        ],
+        "section": ".rdata",
+        "text": "BreakChipCode"
+      },
+      {
+        "address": "0x180a26cd8",
+        "references": [
+          {
+            "from": "0x180734d56",
+            "function": "sub_180734ce0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%u,CLW"
+      },
+      {
+        "address": "0x180a26d08",
+        "references": [
+          {
+            "from": "0x180734d2f",
+            "function": "sub_180734ce0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RPM,%u,CCLW"
+      },
+      {
+        "address": "0x180a2cfe8",
+        "references": [
+          {
+            "from": "0x1807faf42",
+            "function": "sub_1807fad91"
+          }
+        ],
+        "section": ".rdata",
+        "text": "MAXRPM"
+      }
+    ],
+    "total": 25
+  },
+  "summary": "25 strings match \"(RPM|SFM|m/min|Surface Speed|Feed per Tooth|Chip)\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 25,
+    "total": 25
+  },
+  "locations": [],
+  "links": []
+}

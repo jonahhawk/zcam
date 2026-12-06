@@ -1,0 +1,99 @@
+{
+  "id": "ev_04138797365a418565f8d6fd1715a990a8524c3f689f7b3d04887131439eada3",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_functions_decompile",
+  "params": {
+    "addresses": [
+      "0x1803d9c80",
+      "0x1803d9d50",
+      "0x1803d8970"
+    ]
+  },
+  "result": {
+    "failed": 0,
+    "items": [
+      {
+        "entry": "0x1803d9c80",
+        "input": "0x1803d9c80",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_1803d9c80(int64_t rcx)\n{\n    rax = *(uint64_t*)0x180c08518;\n    rax ^= rsp;\n    stack_60 = rax;\n    rdi = rcx;\n    mfc140u#14128@thunk(rcx, 1);\n    __asm(\"movss xmm2, [rdi+0x408]\");\n    __asm(\"xorps xmm0, xmm0\");\n    __asm(\"comiss xmm0, xmm2\");\n    __asm(\"movss xmm1, [rdi+0x310]\");\n    __asm(\"comiss xmm0, xmm1\");\n    __asm(\"movd xmm0, [rdi+0x308]\");\n    rcx = rdi;\n    __asm(\"cvtdq2ps xmm0, xmm0\");\n}\n",
+        "signature": "int64_t sub_1803d9c80(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0x1803d9d50",
+        "input": "0x1803d9d50",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_1803d9d50(int64_t rcx)\n{\n    rax = *(uint64_t*)0x180c08518;\n    rax ^= rsp;\n    stack_60 = rax;\n    rdi = rcx;\n    mfc140u#14128@thunk(rcx, 1);\n    __asm(\"xorps xmm0, xmm0\");\n    __asm(\"comiss xmm0, [rdi+0x408]\");\n    __asm(\"movss xmm1, [rdi+0x30c]\");\n    __asm(\"comiss xmm0, xmm1\");\n    rcx = rdi;\n    __asm(\"movss xmm0, [rdi+0x40c]\");\n    __asm(\"cvtps2pd xmm1, xmm1\");\n}\n",
+        "signature": "int64_t sub_1803d9d50(int64_t rcx)",
+        "structured": true
+      },
+      {
+        "entry": "0x1803d8970",
+        "input": "0x1803d8970",
+        "limitations": [
+          "register_level",
+          "calling_convention_assumed",
+          "conditions_from_flags",
+          "inline_asm"
+        ],
+        "ok": true,
+        "pseudo_code": "int64_t sub_1803d8970(int64_t rcx, int64_t rdx, int64_t r8)\n{\n    stack_8 = rbx;\n    rbx = r8;\n    rdi = rdx;\n    rsi = rcx;\n    __asm(\"movss xmm0, [rdx]\");\n    __asm(\"xorps xmm1, xmm1\");\n    __asm(\"comiss xmm0, xmm1\");\n    if (xmm0 <= 0 /* unsigned */) {\n        __asm(\"movss xmm0, [r8]\");\n        __asm(\"comiss xmm0, xmm1\");\n        if (xmm0 <= 0 /* unsigned */) {\n            rax = sub_18000e320();\n            mfc140u#286(&stack_78, rax);\n            mfc140u#1670(&stack_78, \"\\\\MILL\");\n            sub_18045a270(&stack_30, -0x7fffffff);\n            rax = &stack_88;\n            stack_28 = rax;\n            rax = mfc140u#280(&stack_88, &stack_78);\n            sub_18045b560(&stack_30, &stack_20, rax);\n            mfc140u#1033(&stack_20);\n            __asm(\"movss xmm3, [rsi+0x314]\");\n            __asm(\"cvtps2pd xmm3, xmm3\");\n            r8 = *(uint32_t*)(rsi + 0x304);\n            r14 = &data_180000000;\n            sub_18045a6f0(&stack_30, *(uint64_t*)0x180bfcea0, *(uint64_t*)(r14 + r8 * 8 + 0xbfcea8));\n            __asm(\"xorps xmm1, xmm1\");\n            __asm(\"cvtsd2ss xmm1, xmm0\");\n            __asm(\"movss [rdi], xmm1\");\n            __asm(\"movss xmm3, [rsi+0x31c]\");\n            __asm(\"cvtps2pd xmm3, xmm3\");\n            r8 = *(uint32_t*)(rsi + 0x304);\n            sub_18045a6f0(&stack_30, *(uint64_t*)0x180bfcea0, *(uint64_t*)(r14 + r8 * 8 + 0xbfceb8));\n            __asm(\"xorps xmm1, xmm1\");\n            __asm(\"cvtsd2ss xmm1, xmm0\");\n            __asm(\"movss [rbx], xmm1\");\n            sub_18045a2d0(&stack_30);\n            mfc140u#1033(&stack_78);\n        }\n    }\n    rbx = stack_70;\n    return rax;\n}\n",
+        "signature": "int64_t sub_1803d8970(int64_t rcx, int64_t rdx, int64_t r8)",
+        "structured": true
+      }
+    ],
+    "succeeded": 3
+  },
+  "summary": "Decompiled 3 of 3 functions.",
+  "confidence": "inferred",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "pseudo_code_inferred",
+      "message": "pseudo-C from the clean-room lifter is register-level and approximate"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 3,
+    "total": 3
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1803d9c80"
+    },
+    {
+      "kind": "address",
+      "value": "0x1803d9d50"
+    },
+    {
+      "kind": "address",
+      "value": "0x1803d8970"
+    }
+  ],
+  "links": []
+}

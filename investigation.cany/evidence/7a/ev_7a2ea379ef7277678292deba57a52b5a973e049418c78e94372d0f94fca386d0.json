@@ -1,0 +1,1503 @@
+{
+  "id": "ev_7a2ea379ef7277678292deba57a52b5a973e049418c78e94372d0f94fca386d0",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 120,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "(stepover|step over|stepdown|step down|clearance|plunge|feedrate|spindle)"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x1809949f8",
+        "references": [
+          {
+            "from": "0x18000337a",
+            "function": "sub_180003370"
+          },
+          {
+            "from": "0x1802a0445",
+            "function": "sub_18029fb40"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Spindle Speed"
+      },
+      {
+        "address": "0x1809a3fb0",
+        "references": [
+          {
+            "from": "0x1809a3bd0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CPlungeRoughParamsSheet"
+      },
+      {
+        "address": "0x1809b2a30",
+        "references": [
+          {
+            "from": "0x1809b2620",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CMop4AxisClearancePage"
+      },
+      {
+        "address": "0x1809b6890",
+        "references": [
+          {
+            "from": "0x1809b6480",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CMopClearancePage"
+      },
+      {
+        "address": "0x1809bb290",
+        "references": [
+          {
+            "from": "0x1809baea0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CProfileParamsStepover"
+      },
+      {
+        "address": "0x1809e26d0",
+        "references": [
+          {
+            "from": "0x1809e22d0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CPlungeRoughParams"
+      },
+      {
+        "address": "0x1809e2ce0",
+        "references": [
+          {
+            "from": "0x1809e28f0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CPlungeRoughEngRet"
+      },
+      {
+        "address": "0x1809eea60",
+        "references": [
+          {
+            "from": "0x1809ee650",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CMop5AxisClearancePage"
+      },
+      {
+        "address": "0x1809f9c88",
+        "references": [
+          {
+            "from": "0x1809f9860",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "CTurnClearancePage"
+      },
+      {
+        "address": "0x180a00840",
+        "references": [
+          {
+            "from": "0x180bfcea8",
+            "function": null
+          },
+          {
+            "from": "0x180bfd398",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "MaxSpindleSpeedMM"
+      },
+      {
+        "address": "0x180a00868",
+        "references": [
+          {
+            "from": "0x180bfceb0",
+            "function": null
+          },
+          {
+            "from": "0x180bfd3a0",
+            "function": null
+          }
+        ],
+        "section": ".rdata",
+        "text": "MaxSpindleSpeedINCH"
+      },
+      {
+        "address": "0x180a136d0",
+        "references": [
+          {
+            "from": "0x18000334a",
+            "function": "sub_180003340"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Spindle Dir"
+      },
+      {
+        "address": "0x180a136e8",
+        "references": [
+          {
+            "from": "0x1800032ea",
+            "function": "sub_1800032e0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Plunge Feed"
+      },
+      {
+        "address": "0x180a15ea8",
+        "references": [
+          {
+            "from": "0x18051daa6",
+            "function": "sub_18051d37c"
+          }
+        ],
+        "section": ".rdata",
+        "text": "PLUNGE"
+      },
+      {
+        "address": "0x180a16888",
+        "references": [
+          {
+            "from": "0x1805302ab",
+            "function": "sub_18052fce7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "FEDSET/PLUNGE,%f,%s\n"
+      },
+      {
+        "address": "0x180a17108",
+        "references": [
+          {
+            "from": "0x180532600",
+            "function": "sub_1805325d0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "PLUNGE,"
+      },
+      {
+        "address": "0x180a1a5a0",
+        "references": [
+          {
+            "from": "0x1805dffda",
+            "function": "sub_1805dffd6"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Plunge Roughing       ***********************************"
+      },
+      {
+        "address": "0x180a1a630",
+        "references": [
+          {
+            "from": "0x1805e0288",
+            "function": "sub_1805e020c"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Ending Plunge Roughing      ***********************************"
+      },
+      {
+        "address": "0x180a1dea8",
+        "references": [
+          {
+            "from": "0x18065e81c",
+            "function": "sub_18065e760"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_BLK]"
+      },
+      {
+        "address": "0x180a1fd70",
+        "references": [
+          {
+            "from": "0x1806a8af8",
+            "function": "sub_1806a8640"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_SPD]"
+      },
+      {
+        "address": "0x180a1fd90",
+        "references": [
+          {
+            "from": "0x1806a8b09",
+            "function": "sub_1806a8640"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_ARC]"
+      },
+      {
+        "address": "0x180a1fdb0",
+        "references": [
+          {
+            "from": "0x1806a8c65",
+            "function": "sub_1806a8640"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE]"
+      },
+      {
+        "address": "0x180a1ff10",
+        "references": [
+          {
+            "from": "0x18069f847",
+            "function": "sub_18069f660"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_CODE]"
+      },
+      {
+        "address": "0x180a20308",
+        "references": [
+          {
+            "from": "0x1806a299a",
+            "function": "sub_1806a2570"
+          }
+        ],
+        "section": ".rdata",
+        "text": "ModalFeedrate"
+      },
+      {
+        "address": "0x180a20328",
+        "references": [
+          {
+            "from": "0x1806a29c6",
+            "function": "sub_1806a2570"
+          }
+        ],
+        "section": ".rdata",
+        "text": "ModalSpindle"
+      },
+      {
+        "address": "0x180a20620",
+        "references": [
+          {
+            "from": "0x1806a48a6",
+            "function": "sub_1806a47ca"
+          }
+        ],
+        "section": ".rdata",
+        "text": "OutputCutMacroBeforePlunge"
+      },
+      {
+        "address": "0x180a20898",
+        "references": [
+          {
+            "from": "0x1806a5647",
+            "function": "sub_1806a559e"
+          },
+          {
+            "from": "0x1806a93d3",
+            "function": "sub_1806a9268"
+          }
+        ],
+        "section": ".rdata",
+        "text": "SPINDLE"
+      },
+      {
+        "address": "0x180a209e0",
+        "references": [
+          {
+            "from": "0x1806a54f3",
+            "function": "sub_1806a5170"
+          }
+        ],
+        "section": ".rdata",
+        "text": "ShowSpindleTrailingZeros"
+      },
+      {
+        "address": "0x180a20a78",
+        "references": [
+          {
+            "from": "0x1806a2417",
+            "function": "sub_1806a236e"
+          },
+          {
+            "from": "0x1806a9406",
+            "function": "sub_1806a9268"
+          }
+        ],
+        "section": ".rdata",
+        "text": "FEEDRATE"
+      },
+      {
+        "address": "0x180a20c80",
+        "references": [
+          {
+            "from": "0x1806a22c3",
+            "function": "sub_1806a1e70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "DoInverseTimeFeedRates"
+      },
+      {
+        "address": "0x180a20cb0",
+        "references": [
+          {
+            "from": "0x1806a22ef",
+            "function": "sub_1806a1e70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "InverseTimeFeedRateOn"
+      },
+      {
+        "address": "0x180a20ce0",
+        "references": [
+          {
+            "from": "0x1806a232b",
+            "function": "sub_1806a1e70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "InverseTimeFeedRateOff"
+      },
+      {
+        "address": "0x180a21b28",
+        "references": [
+          {
+            "from": "0x1806a13fd",
+            "function": "sub_1806a0990"
+          }
+        ],
+        "section": ".rdata",
+        "text": "FeedrateRegister"
+      },
+      {
+        "address": "0x180a23a88",
+        "references": [
+          {
+            "from": "0x1806e37f0",
+            "function": "sub_1806e2d80"
+          },
+          {
+            "from": "0x1806e65b7",
+            "function": "sub_1806e6498"
+          },
+          {
+            "from": "0x1806e7b52",
+            "function": "sub_1806e7a5d"
+          },
+          {
+            "from": "0x1806e7cf1",
+            "function": "sub_1806e7a5d"
+          },
+          {
+            "from": "0x1806f0e0f",
+            "function": "sub_1806f0cf0"
+          },
+          {
+            "from": "0x1806f2a15",
+            "function": "sub_1806f29b0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_BLK]"
+      },
+      {
+        "address": "0x180a23aa8",
+        "references": [
+          {
+            "from": "0x1806e6a03",
+            "function": "sub_1806e6498"
+          },
+          {
+            "from": "0x1806e8745",
+            "function": "sub_1806e8447"
+          },
+          {
+            "from": "0x1806e9576",
+            "function": "sub_1806e93ee"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_CODE]"
+      },
+      {
+        "address": "0x180a23ac8",
+        "references": [
+          {
+            "from": "0x1806e6686",
+            "function": "sub_1806e6498"
+          },
+          {
+            "from": "0x1806e7b3a",
+            "function": "sub_1806e7a5d"
+          },
+          {
+            "from": "0x1806f0dfb",
+            "function": "sub_1806f0cf0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE]"
+      },
+      {
+        "address": "0x180a23ae0",
+        "references": [
+          {
+            "from": "0x1806e669a",
+            "function": "sub_1806e6498"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[ZFEEDRATE]"
+      },
+      {
+        "address": "0x180a23b60",
+        "references": [
+          {
+            "from": "0x1806e64ac",
+            "function": "sub_1806e6498"
+          },
+          {
+            "from": "0x1806e7f82",
+            "function": "sub_1806e7ea2"
+          },
+          {
+            "from": "0x1806e8015",
+            "function": "sub_1806e7ea2"
+          },
+          {
+            "from": "0x1806f46fe",
+            "function": "sub_1806f4690"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_BLK]"
+      },
+      {
+        "address": "0x180a23b80",
+        "references": [
+          {
+            "from": "0x1806e652f",
+            "function": "sub_1806e6498"
+          },
+          {
+            "from": "0x1806e7f6a",
+            "function": "sub_1806e7ea2"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_SPD]"
+      },
+      {
+        "address": "0x180a23ba0",
+        "references": [
+          {
+            "from": "0x1806e6547",
+            "function": "sub_1806e6498"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_ARC]"
+      },
+      {
+        "address": "0x180a24738",
+        "references": [
+          {
+            "from": "0x1806eceac",
+            "function": "sub_1806ecd51"
+          },
+          {
+            "from": "0x1806eceea",
+            "function": "sub_1806ecd51"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Feedrate Value %f -> %f\n\n"
+      },
+      {
+        "address": "0x180a24770",
+        "references": [
+          {
+            "from": "0x1806ed02c",
+            "function": "sub_1806ecd51"
+          },
+          {
+            "from": "0x1806ed068",
+            "function": "sub_1806ecd51"
+          }
+        ],
+        "section": ".rdata",
+        "text": "ZFeedrate Value %f -> %f\n\n"
+      },
+      {
+        "address": "0x180a247b0",
+        "references": [
+          {
+            "from": "0x1806ed121",
+            "function": "sub_1806ecd51"
+          },
+          {
+            "from": "0x1806ed15d",
+            "function": "sub_1806ecd51"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Angular Feedrate Value %f -> %f\n\n"
+      },
+      {
+        "address": "0x180a28570",
+        "references": [
+          {
+            "from": "0x1807b6788",
+            "function": "sub_1807b6174"
+          }
+        ],
+        "section": ".rdata",
+        "text": "MECSOFT_FIXTURE_CLEARANCE"
+      },
+      {
+        "address": "0x180a29bb0",
+        "references": [
+          {
+            "from": "0x1807c98cd",
+            "function": "sub_1807c97b0"
+          },
+          {
+            "from": "0x1807c9e55",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807ca840",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb6f8",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb72d",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_BLK]"
+      },
+      {
+        "address": "0x180a29bd0",
+        "references": [
+          {
+            "from": "0x1807ca79f",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb74f",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb780",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_CODE]"
+      },
+      {
+        "address": "0x180a29bf0",
+        "references": [
+          {
+            "from": "0x1807c9e79",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807ca065",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb7a2",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb7ef",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE]"
+      },
+      {
+        "address": "0x180a29c08",
+        "references": [
+          {
+            "from": "0x1807cacdc",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb811",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb842",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_UNITS_CODE]"
+      },
+      {
+        "address": "0x180a29c38",
+        "references": [
+          {
+            "from": "0x1807c9b58",
+            "function": "sub_1807c97b0"
+          },
+          {
+            "from": "0x1807cdac0",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cdb09",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[ZFEEDRATE]"
+      },
+      {
+        "address": "0x180a29c50",
+        "references": [
+          {
+            "from": "0x1807cb864",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb899",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[INV_TIME_FEEDRATE_ON]"
+      },
+      {
+        "address": "0x180a29c80",
+        "references": [
+          {
+            "from": "0x1807cb8bb",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb8ec",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[INV_TIME_FEEDRATE_OFF]"
+      },
+      {
+        "address": "0x180a29cb0",
+        "references": [
+          {
+            "from": "0x1807cb90e",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb943",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[INV_TIME_FEEDRATE_FLAG]"
+      },
+      {
+        "address": "0x180a29ec0",
+        "references": [
+          {
+            "from": "0x1807c98a9",
+            "function": "sub_1807c97b0"
+          },
+          {
+            "from": "0x1807ca974",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb965",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb996",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807d0fcb",
+            "function": "sub_1807d0ec5"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_BLK]"
+      },
+      {
+        "address": "0x180a29ee0",
+        "references": [
+          {
+            "from": "0x1807ca7c8",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cb9b8",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cb9ed",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_CODE]"
+      },
+      {
+        "address": "0x180a29f00",
+        "references": [
+          {
+            "from": "0x1807c9fd3",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cba0f",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cba58",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807d0dae",
+            "function": "sub_1807d0ccf"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_SPD]"
+      },
+      {
+        "address": "0x180a29f20",
+        "references": [
+          {
+            "from": "0x1807cab8e",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cba7a",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cbaaf",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807d0f51",
+            "function": "sub_1807d0ec5"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_ARC]"
+      },
+      {
+        "address": "0x180a29f40",
+        "references": [
+          {
+            "from": "0x1807ca01c",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cbb24",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cbb71",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807d0e6e",
+            "function": "sub_1807d0ccf"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_SPD_MAX]"
+      },
+      {
+        "address": "0x180a29f68",
+        "references": [
+          {
+            "from": "0x1807cac35",
+            "function": "sub_1807c9e28"
+          },
+          {
+            "from": "0x1807cbad1",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807cbb02",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807d0eca",
+            "function": "sub_1807d0ec5"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_SPD_TYPE]"
+      },
+      {
+        "address": "0x180a2b508",
+        "references": [
+          {
+            "from": "0x1807ce471",
+            "function": "sub_1807cb2e3"
+          },
+          {
+            "from": "0x1807ce4be",
+            "function": "sub_1807cb2e3"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[PLUNGE_FEED]"
+      },
+      {
+        "address": "0x180a2c738",
+        "references": [
+          {
+            "from": "0x1807f19de",
+            "function": "sub_1807f1990"
+          },
+          {
+            "from": "0x1807f28b9",
+            "function": "sub_1807f2890"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[FEEDRATE_BLK]"
+      },
+      {
+        "address": "0x180a2c790",
+        "references": [
+          {
+            "from": "0x1807f1f28",
+            "function": "sub_1807f1ee0"
+          },
+          {
+            "from": "0x1807f2c0b",
+            "function": "sub_1807f2bf0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "[SPINDLE_BLK]"
+      },
+      {
+        "address": "0x180a6f068",
+        "references": [
+          {
+            "from": "0x18003196a",
+            "function": "sub_180031720"
+          },
+          {
+            "from": "0x180032231",
+            "function": "sub_180032060"
+          }
+        ],
+        "section": ".rdata",
+        "text": "NominalCutFeedrate"
+      },
+      {
+        "address": "0x180a6f100",
+        "references": [
+          {
+            "from": "0x180031949",
+            "function": "sub_180031720"
+          },
+          {
+            "from": "0x180032214",
+            "function": "sub_180032060"
+          }
+        ],
+        "section": ".rdata",
+        "text": "RapidFeedrate"
+      },
+      {
+        "address": "0x180bd013a",
+        "references": [],
+        "section": ".rdata",
+        "text": "P@?SetClearanceAngle@mwCollCtrlOpParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd023e",
+        "references": [],
+        "section": ".rdata",
+        "text": "xK?SetToolShaftUpperClearance@mwCollCtrlParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd0279",
+        "references": [],
+        "section": ".rdata",
+        "text": "??SetArborUpperClearance@mwCollCtrlParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd02ae",
+        "references": [],
+        "section": ".rdata",
+        "text": "CD?SetHolderUpperClearance@mwCollCtrlParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd09b4",
+        "references": [],
+        "section": ".rdata",
+        "text": "c@?SetClearanceType@mwLinkParams@@QEAAXW4ClearanceType@1@@Z"
+      },
+      {
+        "address": "0x180bd09f0",
+        "references": [],
+        "section": ".rdata",
+        "text": "S@?SetClearanceAxis@mwLinkParams@@QEAAXW4ClearanceAxis@1@@Z"
+      },
+      {
+        "address": "0x180bd0a2c",
+        "references": [],
+        "section": ".rdata",
+        "text": "]@?SetClearanceRadius@mwLinkParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd0c45",
+        "references": [],
+        "section": ".rdata",
+        "text": "@?SetChangeToolDir2ClearanceDirFlg@mwLinkParams@@QEAAXAEB_N@Z"
+      },
+      {
+        "address": "0x180bd0d56",
+        "references": [],
+        "section": ".rdata",
+        "text": "\n>?Scale@mwPlungeRoughParams@@MEAAXW4Units@mwUnitsFactory@measures@@AEBN@Z"
+      },
+      {
+        "address": "0x180bd12e6",
+        "references": [],
+        "section": ".rdata",
+        "text": ",C?SetFeedRate@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd130d",
+        "references": [],
+        "section": ".rdata",
+        "text": "G?SetPlungeFeedRate@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd1339",
+        "references": [],
+        "section": ".rdata",
+        "text": "H?SetRetractFeedRate@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd1365",
+        "references": [],
+        "section": ".rdata",
+        "text": "G?SetOptimizeFeedRate@mw5axParams@@QEAAX_N@Z"
+      },
+      {
+        "address": "0x180bd14ba",
+        "references": [],
+        "section": ".rdata",
+        "text": "\tF?SetMaxStepoverDistance@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd1aa8",
+        "references": [],
+        "section": ".rdata",
+        "text": "MH?SetRapidFeedrate@mw5axParams@@QEAAXN@Z"
+      },
+      {
+        "address": "0x180bd1c3b",
+        "references": [],
+        "section": ".rdata",
+        "text": "@?SetConventionalFeedRate@mw5axParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd1c6e",
+        "references": [],
+        "section": ".rdata",
+        "text": "HB?SetDesiredStepover@mw5axParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd1c9f",
+        "references": [],
+        "section": ".rdata",
+        "text": ">?SetAdaptiveLinkFeedRate@mw5axParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bd26dd",
+        "references": [],
+        "section": ".rdata",
+        "text": ">?SetAdaptiveRoughingLinkClearanceHeight@mwTriangleMeshBasedTpCalcParams@@QEAAXAEBN@Z"
+      },
+      {
+        "address": "0x180bf1b66",
+        "references": [],
+        "section": ".rdata",
+        "text": "NSetClearance"
+      },
+      {
+        "address": "0x180bf1c82",
+        "references": [],
+        "section": ".rdata",
+        "text": "NInqClearance"
+      },
+      {
+        "address": "0x180bf1d9e",
+        "references": [],
+        "section": ".rdata",
+        "text": "RNSetClearance"
+      },
+      {
+        "address": "0x180bf1e98",
+        "references": [],
+        "section": ".rdata",
+        "text": "RNInqClearance"
+      },
+      {
+        "address": "0x180bfa920",
+        "references": [
+          {
+            "from": "0x18020a7a6",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a7cd",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a824",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a859",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a88e",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a8c3",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a8f8",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020a92d",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020adda",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020adfa",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020ae1a",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020ae3a",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020ae5a",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020ae7a",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020ae9a",
+            "function": "sub_18020ad70"
+          },
+          {
+            "from": "0x18020aeba",
+            "function": "sub_18020ad70"
+          }
+        ],
+        "section": ".data",
+        "text": "FeedRateOptimizationSettings"
+      },
+      {
+        "address": "0x180bfaa00",
+        "references": [
+          {
+            "from": "0x18020a887",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020ae53",
+            "function": "sub_18020ad70"
+          }
+        ],
+        "section": ".data",
+        "text": "MinimumDistanceBetweenFeedrateChanges"
+      },
+      {
+        "address": "0x180bfaa50",
+        "references": [
+          {
+            "from": "0x18020a8bc",
+            "function": "sub_18020a730"
+          },
+          {
+            "from": "0x18020ae73",
+            "function": "sub_18020ad70"
+          }
+        ],
+        "section": ".data",
+        "text": "FeedrateReductionPercentage"
+      },
+      {
+        "address": "0x180bfda18",
+        "references": [
+          {
+            "from": "0x18044d07c",
+            "function": "sub_18044cb20"
+          },
+          {
+            "from": "0x18044f081",
+            "function": "sub_18044eb20"
+          },
+          {
+            "from": "0x180451671",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x1804561bd",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "PlungeColor"
+      },
+      {
+        "address": "0x180bfe508",
+        "references": [
+          {
+            "from": "0x18044dff6",
+            "function": "sub_18044cb20"
+          },
+          {
+            "from": "0x18045032b",
+            "function": "sub_18044eb20"
+          },
+          {
+            "from": "0x180452a20",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x180456d1f",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "PlungeFeed"
+      },
+      {
+        "address": "0x180bfe5b0",
+        "references": [
+          {
+            "from": "0x18044e15f",
+            "function": "sub_18044cb20"
+          },
+          {
+            "from": "0x180450494",
+            "function": "sub_18044eb20"
+          },
+          {
+            "from": "0x180452b89",
+            "function": "sub_180451110"
+          },
+          {
+            "from": "0x180456cdf",
+            "function": "sub_180455ce0"
+          }
+        ],
+        "section": ".data",
+        "text": "FeedrateSourceOpt"
+      },
+      {
+        "address": "0x180bffbe8",
+        "references": [
+          {
+            "from": "0x1804874ab",
+            "function": "sub_180487430"
+          },
+          {
+            "from": "0x180490f28",
+            "function": "sub_180490e50"
+          }
+        ],
+        "section": ".data",
+        "text": "StepOverDistance"
+      },
+      {
+        "address": "0x180c00858",
+        "references": [
+          {
+            "from": "0x18054e61b",
+            "function": "sub_18054e4e0"
+          },
+          {
+            "from": "0x18054f0bb",
+            "function": "sub_18054ef80"
+          },
+          {
+            "from": "0x1805500cb",
+            "function": "sub_18054fdf0"
+          }
+        ],
+        "section": ".data",
+        "text": "PlungeFeed"
+      },
+      {
+        "address": "0x180c00918",
+        "references": [
+          {
+            "from": "0x18054e89c",
+            "function": "sub_18054e4e0"
+          },
+          {
+            "from": "0x18054eeda",
+            "function": "sub_18054ed10"
+          },
+          {
+            "from": "0x18054f33c",
+            "function": "sub_18054ef80"
+          },
+          {
+            "from": "0x1805500e9",
+            "function": "sub_18054fdf0"
+          },
+          {
+            "from": "0x1805503f7",
+            "function": "sub_180550250"
+          }
+        ],
+        "section": ".data",
+        "text": "SpindleSpeed"
+      },
+      {
+        "address": "0x180c009c8",
+        "references": [
+          {
+            "from": "0x18054e8e4",
+            "function": "sub_18054e4e0"
+          },
+          {
+            "from": "0x18054f384",
+            "function": "sub_18054ef80"
+          },
+          {
+            "from": "0x180550107",
+            "function": "sub_18054fdf0"
+          }
+        ],
+        "section": ".data",
+        "text": "MaxSpindleSpeed"
+      },
+      {
+        "address": "0x180c00a08",
+        "references": [
+          {
+            "from": "0x18054e9cc",
+            "function": "sub_18054e4e0"
+          },
+          {
+            "from": "0x18054f46c",
+            "function": "sub_18054ef80"
+          },
+          {
+            "from": "0x18055013f",
+            "function": "sub_18054fdf0"
+          }
+        ],
+        "section": ".data",
+        "text": "SpindleDirection"
+      },
+      {
+        "address": "0x180c12258",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCFeedrateOptimizationDlg@@"
+      },
+      {
+        "address": "0x180c14480",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPlungeRoughParamsSheet@@"
+      },
+      {
+        "address": "0x180c14e98",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCMop4AxisClearancePage@@"
+      },
+      {
+        "address": "0x180c150d0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCMopClearancePage@@"
+      },
+      {
+        "address": "0x180c15468",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCProfileParamsStepover@@"
+      },
+      {
+        "address": "0x180c16a90",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPlungeRoughParams@@"
+      },
+      {
+        "address": "0x180c16ac0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPlungeRoughEngRet@@"
+      },
+      {
+        "address": "0x180c17128",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCMop5AxisClearancePage@@"
+      },
+      {
+        "address": "0x180c176c0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCTurnClearancePage@@"
+      },
+      {
+        "address": "0x180c181e8",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVC5AxisClearancePlaneDlg@@"
+      },
+      {
+        "address": "0x180c18218",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVC5AxisClearanceSphereDlg@@"
+      },
+      {
+        "address": "0x180c18248",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVC5AxisClearanceCylDlg@@"
+      },
+      {
+        "address": "0x180c199b8",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCClearanceMan@@"
+      },
+      {
+        "address": "0x180c19c40",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPostSpindleSpeedBlock@@"
+      },
+      {
+        "address": "0x180c19c70",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPostFeedRateBlock@@"
+      },
+      {
+        "address": "0x180c1a778",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVmwPlungeRoughParams@@"
+      },
+      {
+        "address": "0x180c1af80",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPostSpindleSpeedEvent@@"
+      },
+      {
+        "address": "0x180c1afb0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AVCPostFeedRateEvent@@"
+      },
+      {
+        "address": "0x180c1b470",
+        "references": [],
+        "section": ".data",
+        "text": ".?AV?$_Ref_count_obj2@VCPostFeedRateEvent@@@std@@"
+      },
+      {
+        "address": "0x180c1b4c0",
+        "references": [],
+        "section": ".data",
+        "text": ".?AV?$_Ref_count_obj2@VCPostSpindleSpeedEvent@@@std@@"
+      }
+    ],
+    "total": 117
+  },
+  "summary": "117 strings match \"(stepover|step over|stepdown|step down|clearance|plunge|feedrate|spindle)\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 117,
+    "total": 117
+  },
+  "locations": [],
+  "links": []
+}

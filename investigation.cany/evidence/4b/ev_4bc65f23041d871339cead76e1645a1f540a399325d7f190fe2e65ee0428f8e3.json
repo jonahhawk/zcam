@@ -1,0 +1,45 @@
+{
+  "id": "ev_4bc65f23041d871339cead76e1645a1f540a399325d7f190fe2e65ee0428f8e3",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x180487430"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x180487430",
+    "function": "FUN_180487430",
+    "pseudo_code": "\r\nvoid FUN_180487430(longlong param_1,\r\n                  CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *param_2)\r\n\r\n{\r\n  int iVar1;\r\n  undefined8 uVar2;\r\n  char *local_res8;\r\n  CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *local_res10;\r\n  CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> local_res18 [8];\r\n  CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> local_res20 [8];\r\n  double local_48;\r\n  CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *local_40;\r\n  undefined1 local_38 [32];\r\n  \r\n  local_res10 = param_2;\r\n  iVar1 = FUN_18041f850(*(undefined8 *)(param_1 + 8));\r\n  FUN_18045a270(local_38,0xffffffff80000001);\r\n  local_40 = local_res18;\r\n  uVar2 = ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n          CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>\r\n                    (local_res18,\r\n                     (CStringT<wchar_t,class_StrTraitMFC_DLL<wchar_t,class_ATL::ChTraitsCRT<wchar_t>_>_>\r\n                      *)param_2);\r\n  FUN_18045b560(local_38,local_res20,uVar2);\r\n  ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n  ~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>(local_res20);\r\n  FUN_18045a970(local_38,&local_res8,u_PreferenceSettings_180bffb68,u_StepOverDistance_180bffbe8,0);\r\n  if (*(int *)(local_res8 + -0x10) != 0) {\r\n    sscanf(local_res8,\"%\",&local_48);\r\n    if (DAT_180a95628 < local_48) {\r\n      *(double *)((longlong)iVar1 * 0x508 + 0x4e68 + param_1) = local_48;\r\n    }\r\n  }\r\n  ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n  ~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>\r\n            ((CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *)&local_res8);\r\n  FUN_18045a2d0(local_38);\r\n  ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n  ~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>(param_2);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_180487430(longlong param_1,CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *param_2);"
+  },
+  "summary": "Pseudo-C for FUN_180487430 from the Deep engine (43 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x180487430"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

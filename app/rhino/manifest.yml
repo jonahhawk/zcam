@@ -1,0 +1,14 @@
+---
+name: ZCAM
+version: 1.0.0
+authors:
+- ZCAM
+description: >
+  Machines Rhino surfaces with 2.5 axis, hole and 3 axis toolpaths, simulation and
+  G-code posts for Haas, Fanuc, GRBL and Mach3.
+keywords:
+- cam
+- cnc
+- machining
+- toolpath
+- gcode

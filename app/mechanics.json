@@ -1,0 +1,292 @@
+{
+ "version": 1,
+ "values": [
+  {
+   "name": "rpm formula",
+   "group": "feeds",
+   "value": "int(surface speed x K / (pi x diameter))",
+   "source": "function 0x1803d9d50"
+  },
+  {
+   "name": "rpm constant metric",
+   "group": "feeds",
+   "value": 1000,
+   "unit": "mm per m",
+   "source": "float 0x180a95900 used by 0x1803d9d50"
+  },
+  {
+   "name": "rpm constant inch",
+   "group": "feeds",
+   "value": 12,
+   "unit": "in per ft",
+   "source": "float 0x1809b1748 used by 0x1803d9d50"
+  },
+  {
+   "name": "pi",
+   "group": "feeds",
+   "value": 3.141592653589793,
+   "source": "double 0x180a957a8"
+  },
+  {
+   "name": "feed formula",
+   "group": "feeds",
+   "value": "flutes x chip load x rpm",
+   "source": "function 0x1803d9c80"
+  },
+  {
+   "name": "default diameter metric",
+   "group": "feeds",
+   "value": 10,
+   "unit": "mm",
+   "source": "function 0x1803d96f0 (float 0x180a958c0)"
+  },
+  {
+   "name": "default diameter inch",
+   "group": "feeds",
+   "value": 0.25,
+   "unit": "in",
+   "source": "function 0x1803d96f0 (float 0x180a00f48)"
+  },
+  {
+   "name": "max spindle factor",
+   "group": "feeds",
+   "value": 1.25,
+   "source": "function 0x18054e4e0 (double 0x18095dc48)"
+  },
+  {
+   "name": "feed factors",
+   "group": "feeds",
+   "value": 100,
+   "unit": "%",
+   "source": "function 0x18054e4e0"
+  },
+  {
+   "name": "plunge feed fraction",
+   "group": "feeds",
+   "value": 0.3,
+   "estimated": true
+  },
+  {
+   "name": "aluminum 6061 carbide surface speed",
+   "group": "materials",
+   "value": 487.68,
+   "unit": "m/min",
+   "source": "Materials/FeedsSpeedsDataMM.xml"
+  },
+  {
+   "name": "aluminum 6061 carbide chip load",
+   "group": "materials",
+   "value": 0.1016,
+   "unit": "mm/tooth",
+   "source": "Materials/FeedsSpeedsDataMM.xml"
+  },
+  {
+   "name": "materials count",
+   "group": "materials",
+   "value": 46,
+   "source": "Materials/FeedsSpeedsDataMM.xml"
+  },
+  {
+   "name": "facing depth",
+   "group": "operations",
+   "value": 0.5,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "facing stepover",
+   "group": "operations",
+   "value": 70,
+   "unit": "% of tool",
+   "estimated": true
+  },
+  {
+   "name": "pocket stepover",
+   "group": "operations",
+   "value": 50,
+   "unit": "% of tool",
+   "estimated": true
+  },
+  {
+   "name": "roughing step down",
+   "group": "operations",
+   "value": 3,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "roughing leave stock",
+   "group": "operations",
+   "value": 0.5,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "finishing stepover",
+   "group": "operations",
+   "value": 10,
+   "unit": "% of tool",
+   "estimated": true
+  },
+  {
+   "name": "profile step down",
+   "group": "operations",
+   "value": 2,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "drill peck",
+   "group": "operations",
+   "value": 3,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "clearance above stock",
+   "group": "operations",
+   "value": 5,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "machining tolerance metric",
+   "group": "operations",
+   "value": 0.01,
+   "unit": "mm",
+   "source": "saved preference DefMopTolMetric"
+  },
+  {
+   "name": "rapid rate for time estimate",
+   "group": "operations",
+   "value": 5000,
+   "unit": "mm/min",
+   "estimated": true
+  },
+  {
+   "name": "stock color",
+   "group": "display",
+   "value": "255,155,0",
+   "source": "saved preference StockColor"
+  },
+  {
+   "name": "cut stock color",
+   "group": "display",
+   "value": "200,200,200",
+   "source": "saved preference CutStockColor"
+  },
+  {
+   "name": "cut move color",
+   "group": "display",
+   "value": "0,255,255",
+   "source": "saved preference CutColor"
+  },
+  {
+   "name": "rapid color",
+   "group": "display",
+   "value": "255,0,0",
+   "source": "saved preference RapidColor"
+  },
+  {
+   "name": "plunge color",
+   "group": "display",
+   "value": "255,255,0",
+   "source": "saved preference PlungeColor"
+  },
+  {
+   "name": "retract color",
+   "group": "display",
+   "value": "255,0,255",
+   "source": "saved preference RetractColor"
+  },
+  {
+   "name": "hide part in simulation",
+   "group": "display",
+   "value": true,
+   "source": "saved preference HidePartInSimulation"
+  },
+  {
+   "name": "haas decimals metric",
+   "group": "post",
+   "value": 3,
+   "source": "Posts/MILL/SPM/Haas-MM.spm MOTION_NumOfDecimalPlaces"
+  },
+  {
+   "name": "haas peck drill code",
+   "group": "post",
+   "value": "G83",
+   "source": "Posts/MILL/SPM/Haas-MM.spm CYCLES_Deep"
+  },
+  {
+   "name": "haas drill code",
+   "group": "post",
+   "value": "G81",
+   "source": "Posts/MILL/SPM/Haas-MM.spm CYCLES_DrillNoDwell"
+  },
+  {
+   "name": "grbl spindle max",
+   "group": "post",
+   "value": 20000,
+   "unit": "rpm",
+   "source": "Posts/MILL/SPM/GRBL-MM.spm SPINDLE_HighValue"
+  },
+  {
+   "name": "grbl sequence numbers",
+   "group": "post",
+   "value": false,
+   "source": "Posts/MILL/SPM/GRBL-MM.spm GENERAL_UseSequencNo"
+  },
+  {
+   "name": "operation count",
+   "group": "operations",
+   "value": 31,
+   "source": "menu strings in MILLResourceENU.dll (4/5-axis and turning left out)"
+  },
+  {
+   "name": "tap spindle speed",
+   "group": "operations",
+   "value": 500,
+   "unit": "rpm",
+   "estimated": true
+  },
+  {
+   "name": "tap feed",
+   "group": "operations",
+   "value": "rpm x pitch",
+   "source": "G84 tapping rule"
+  },
+  {
+   "name": "pencil fold angle",
+   "group": "operations",
+   "value": 25,
+   "unit": "deg",
+   "estimated": true
+  },
+  {
+   "name": "valley rest tolerance",
+   "group": "operations",
+   "value": 0.02,
+   "unit": "mm",
+   "estimated": true
+  },
+  {
+   "name": "radial angle step",
+   "group": "operations",
+   "value": 3,
+   "unit": "deg",
+   "estimated": true
+  },
+  {
+   "name": "chamfer depth",
+   "group": "operations",
+   "value": "width / tan(half angle)",
+   "source": "V-bit geometry"
+  },
+  {
+   "name": "drill cycles",
+   "group": "post",
+   "value": "G81 G82 G83 G73 G84 G85",
+   "source": "Posts/MILL/SPM/Haas-MM.spm CYCLES_* codes"
+  }
+ ]
+}

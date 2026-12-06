@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- ZCAM for Rhino 8: a RhinoCommon plug-in (.rhp) that drives the Rust machining engine
+       (zcam_core.dll, built with cargo build with the release and lib options in app/). -->
+  <PropertyGroup>
+    <TargetFramework>net7.0-windows</TargetFramework>
+    <AssemblyName>ZCAM</AssemblyName>
+    <RootNamespace>ZCam</RootNamespace>
+    <TargetExt>.rhp</TargetExt>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <!-- For System.Drawing.Icon (the panel's icon), from the Windows desktop runtime Rhino runs on. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <NoWarn>$(NoWarn);NU1701;CA1416;NETSDK1138</NoWarn>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- A new version every build (1.<year><day of year>.<minute of the day>, UTC, the same scheme as
+         the desktop app's build.rs): Rhino's package manager
+         ignores a package whose version it already has installed, so a rebuilt plug-in with the same
+         number never replaces the old one. -->
+    <PluginVersion Condition="'$(PluginVersion)' == ''">1.$([System.DateTime]::UtcNow.ToString('yy'))$([System.DateTime]::UtcNow.DayOfYear.ToString('000')).$([MSBuild]::Add($([MSBuild]::Multiply($([System.DateTime]::UtcNow.Hour), 60)), $([System.DateTime]::UtcNow.Minute)))</PluginVersion>
+    <Version>$(PluginVersion)</Version>
+    <RhinoSystem Condition="'$(RhinoSystem)' == ''">C:\Program Files\Rhino 8\System</RhinoSystem>
+    <EngineDll>$(MSBuildThisFileDirectory)..\target\release\zcam_core.dll</EngineDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="EngineSmokeTest/**" />
+    <None Remove="EngineSmokeTest/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="RhinoCommon">
+      <HintPath>$(RhinoSystem)\RhinoCommon.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Rhino.UI">
+      <HintPath>$(RhinoSystem)\Rhino.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Eto">
+      <HintPath>$(RhinoSystem)\Eto.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Ship the engine next to the .rhp. -->
+  <Target Name="CopyEngine" AfterTargets="Build">
+    <Copy SourceFiles="$(EngineDll)" DestinationFolder="$(OutDir)" Condition="Exists('$(EngineDll)')" SkipUnchangedFiles="true" />
+    <Warning Text="zcam_core.dll not found: run 'cargo build --release --lib' in app/ first." Condition="!Exists('$(EngineDll)')" />
+  </Target>
+
+  <!-- Put the finished plug-in where people can find it: app\RhinoPlugin, plus a .yak package
+       that installs it when dragged onto Rhino 8. (Not a .rhi: the Rhino Installer Engine is a
+       .NET Framework tool and cannot inspect a .NET 7 plug-in.) -->
+  <Target Name="PackagePlugin" AfterTargets="CopyEngine" Condition="'$(Configuration)' == 'Release'">
+    <PropertyGroup>
+      <PluginFolder>$(MSBuildThisFileDirectory)..\RhinoPlugin\</PluginFolder>
+      <StageFolder>$(MSBuildThisFileDirectory)obj\yak\</StageFolder>
+      <YakExe>$(RhinoSystem)\Yak.exe</YakExe>
+    </PropertyGroup>
+    <ItemGroup>
+      <PluginFiles Include="$(OutDir)ZCAM.rhp;$(OutDir)ZCAM.deps.json;$(OutDir)ZCAM.runtimeconfig.json;$(OutDir)zcam_core.dll" />
+      <OldPackages Include="$(PluginFolder)*.yak;$(PluginFolder)*.rhi" />
+    </ItemGroup>
+    <RemoveDir Directories="$(StageFolder)" />
+    <Delete Files="@(OldPackages)" />
+    <Copy SourceFiles="@(PluginFiles);$(MSBuildThisFileDirectory)manifest.yml" DestinationFolder="$(StageFolder)" />
+    <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(PluginFolder)ZCAM" />
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)README.md" DestinationFiles="$(PluginFolder)README.md" />
+    <Exec Command="&quot;$(YakExe)&quot; build --platform win --version $(PluginVersion)" WorkingDirectory="$(StageFolder)" Condition="Exists('$(YakExe)')" />
+    <Warning Text="Yak.exe not found in $(RhinoSystem): the .yak package was not built." Condition="!Exists('$(YakExe)')" />
+    <ItemGroup>
+      <YakPackages Include="$(StageFolder)*.yak" />
+    </ItemGroup>
+    <Copy SourceFiles="@(YakPackages)" DestinationFolder="$(PluginFolder)" />
+    <Message Importance="high" Text="Rhino plug-in ready in $(PluginFolder)" />
+  </Target>
+
+</Project>

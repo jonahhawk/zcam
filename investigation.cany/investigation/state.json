@@ -1,0 +1,40 @@
+{
+  "revision": 7,
+  "brief": {
+    "question": "What are RhinoCAM 2023's core features (stock, tools, machining operations, toolpath generation, simulation, post-processing) and their default values, so a simpler, faster standalone Rust/egui CAM app can be rebuilt?",
+    "purpose": "Clean rebuild of a simpler, more performant version",
+    "targets": [
+      "C:\\Program Files\\Rhino 8\\Plug-ins\\RhinoCAM 2023 for R8\\RhinoCAM 2023 For Rhino8.0.rhp"
+    ],
+    "constraints": [],
+    "done_when": "MECHANICS.md lists operations, parameters and defaults with sources; app builds and screenshots."
+  },
+  "plan": [],
+  "hypotheses": [],
+  "findings": [
+    {
+      "id": "fnd_1",
+      "statement": "Feeds & speeds calculator: RPM = int(SurfaceSpeed × (12 in, 1000 mm) / (π × ToolDia)); Feed = Flutes × ChipLoad × RPM; default diameter 0.25 in / 10 mm when none known. Settings hold Cut/Plunge/Approach/Engage/Retract/Transfer/Departure feeds, spindle, MaxSpindle (forced ≥ spindle×1.25), Transfer/First/BottomZ feed factors default 100%.",
+      "evidence_ids": [
+        "ev_b5cf6c86961f150a7527760b83bf7bff83aa5e35c695953a1ae9a36277b4a8c5",
+        "ev_01f507c626246558a61aa713a2f60e864345641493911e1feb79d806f25e0d90",
+        "ev_f7ac694abd178001edeb03d606d16c2ca5ca939aa53b36a6ffd650c7a8a311d0",
+        "ev_4b87ab94890afc1ea794c30fe4e414cdb67bb400c08a67018e4e254b76365160",
+        "ev_41e7406a11f31d9079a1cc66c17a4459de4b7fd5cd110d6004f53ce08940769d",
+        "ev_c927a97c3d948e32332a09e046db0c451810bedb937bf7c0f0765befb691ddf4",
+        "ev_378019f2d6c6206c724fac1439e5ec9a6c198d0e3232a6859397c8fe1c867393"
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "fnd_2",
+      "statement": "Machining operation families (from log banners): 2½-axis Facing, Profiling, Pocketing, Engraving, Drilling, Hole profiling/pocketing, Thread milling, Slot, V-carve, T-slot, Saw; 3-axis Horizontal Roughing, Plunge Roughing, Parallel/Horizontal/Radial/Spiral/Pencil finishing; plus 4-axis, 5-axis and Turning.",
+      "evidence_ids": [
+        "ev_1ab62f31daad651d06b6db735cd09cd07d15fb6fea97c6a894d8a3ae870c3bdc"
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "handoff": "Round: Mach3 post (PostKind::Mach3, format from Mach3-MM.spm: G00/G01, 4 decimals, no N/%, header \"G00 G49 G40.1 G17 G80 G50 G90\", \"M6 T#\", \"M03 S\", \"G04 P5.0\", rapids Z-then-XY, canned cycles, end \"M5 M9\"/\"M30\"). post.rs restructured with Style per controller. Every op has `containment: Vec<usize>` (closed regions); toolpath::generate_limited(ctx, op, drive_mesh) clips any path to Limit (region field + drive-face reach) via toolpath::clip (lift to safe, cross, plunge); holes filtered. FFI generate accepts \"drive_meshes\":[{op,mesh}] (union used as part if no part mesh); fields list has \"limit\". App: per-op \"Limit cutting to regions\" checkboxes, Shift+click curve in 3D view toggles limit, limits drawn green. Plugin: commands SimpleCAMPickLimit, SimpleCAMPickFaces (op[\"rhino_faces\"] \"id\" or \"id:faceIndex\"), form rows, conduit green outlines. Tests: cargo lib tests 3 pass (incl. limits_and_mach3), C# smoke OK. Not verified inside Rhino.",
+  "updated": "2026-11-15T08:09:03Z"
+}

@@ -1,0 +1,37 @@
+# --- Rust app (app/) ---
+target/
+**/*.rs.bk
+*.pdb
+
+# --- Rhino plug-in (app/rhino, C# / .NET) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userprefs
+*.rhp
+*.yak
+*.rhi
+
+# Packaged plug-in output (copied from the build; README.md stays tracked)
+app/RhinoPlugin/ZCAM/
+
+# Native engine DLL copied next to the plug-in
+zcam_core.dll
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Local tooling / agent session artifacts ---
+*.log
+agent-session.jsonl
+usage.json
+*.lock
+!Cargo.lock
+.claude/settings.local.json

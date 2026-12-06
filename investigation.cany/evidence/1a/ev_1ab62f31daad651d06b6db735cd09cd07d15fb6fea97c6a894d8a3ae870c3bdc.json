@@ -1,0 +1,586 @@
+{
+  "id": "ev_1ab62f31daad651d06b6db735cd09cd07d15fb6fea97c6a894d8a3ae870c3bdc",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_strings_find",
+  "params": {
+    "case_sensitive": false,
+    "limit": 100,
+    "mode": "regex",
+    "offset": 0,
+    "pattern": "^Starting .*\\*"
+  },
+  "result": {
+    "matches": [
+      {
+        "address": "0x180a19e10",
+        "references": [
+          {
+            "from": "0x1805d8c88",
+            "function": "sub_1805d8c72"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Contour Finish ***********************************"
+      },
+      {
+        "address": "0x180a19f10",
+        "references": [
+          {
+            "from": "0x1805d7381",
+            "function": "sub_1805d736b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Contour Finish Flat ***********************************"
+      },
+      {
+        "address": "0x180a1a030",
+        "references": [
+          {
+            "from": "0x1805d7ede",
+            "function": "sub_1805d7ebb"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Contour Hill ***********************************"
+      },
+      {
+        "address": "0x180a1a130",
+        "references": [
+          {
+            "from": "0x1805df2a3",
+            "function": "sub_1805df27b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Pencil Trace ***********************************"
+      },
+      {
+        "address": "0x180a1a230",
+        "references": [
+          {
+            "from": "0x1805e2565",
+            "function": "sub_1805e2561"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Valley Remachine ***********************************"
+      },
+      {
+        "address": "0x180a1a330",
+        "references": [
+          {
+            "from": "0x1805dab86",
+            "function": "sub_1805dab70"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Contact Boundaries Regions ***********************************"
+      },
+      {
+        "address": "0x180a1a450",
+        "references": [
+          {
+            "from": "0x1805de382",
+            "function": "sub_1805de369"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Horizontal Roughing   ***********************************"
+      },
+      {
+        "address": "0x180a1a5a0",
+        "references": [
+          {
+            "from": "0x1805dffda",
+            "function": "sub_1805dffd6"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Plunge Roughing       ***********************************"
+      },
+      {
+        "address": "0x180a1a6b0",
+        "references": [
+          {
+            "from": "0x1805d4e10",
+            "function": "sub_1805d4df6"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Clear Flats   ***********************************"
+      },
+      {
+        "address": "0x180a1a7b0",
+        "references": [
+          {
+            "from": "0x1805dcbc9",
+            "function": "sub_1805dcbb7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Horizontal Finish   ***********************************"
+      },
+      {
+        "address": "0x180a1a8d0",
+        "references": [
+          {
+            "from": "0x1805dd919",
+            "function": "sub_1805dd8db"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Horizontal Finish Hill***********************************"
+      },
+      {
+        "address": "0x180a1a9f0",
+        "references": [
+          {
+            "from": "0x1805d96ad",
+            "function": "sub_1805d96a2"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Radial Finish         ***********************************"
+      },
+      {
+        "address": "0x180a1ab10",
+        "references": [
+          {
+            "from": "0x1805da0c9",
+            "function": "sub_1805da0af"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Spiral Finish         ***********************************"
+      },
+      {
+        "address": "0x180a1ac30",
+        "references": [
+          {
+            "from": "0x1805d5673",
+            "function": "sub_1805d5668"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Curve Finish          ***********************************"
+      },
+      {
+        "address": "0x180a1ad50",
+        "references": [
+          {
+            "from": "0x1805d474c",
+            "function": "sub_1805d4728"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Between 2 Curves     ***********************************"
+      },
+      {
+        "address": "0x180a1ae60",
+        "references": [
+          {
+            "from": "0x1805e13f7",
+            "function": "sub_1805e13c8"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Profile 3D Offsets Machine        ***********************************"
+      },
+      {
+        "address": "0x180a1afa0",
+        "references": [
+          {
+            "from": "0x1805e09b1",
+            "function": "sub_1805e09ad"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 3D Offsets Pocket Machine        ***********************************"
+      },
+      {
+        "address": "0x180a1b0e0",
+        "references": [
+          {
+            "from": "0x1805d3a65",
+            "function": "sub_1805d3a4c"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 3Ax Pocket Machine        ***********************************"
+      },
+      {
+        "address": "0x180a1b200",
+        "references": [
+          {
+            "from": "0x1805e1fbe",
+            "function": "sub_1805e1fba"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Toolpath Project       ***********************************"
+      },
+      {
+        "address": "0x180a1b320",
+        "references": [
+          {
+            "from": "0x1805daaa0",
+            "function": "sub_1805daa80"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4thAxisTableRotate ***********************************"
+      },
+      {
+        "address": "0x180a25510",
+        "references": [
+          {
+            "from": "0x180712576",
+            "function": "sub_1807124b2"
+          },
+          {
+            "from": "0x18073646d",
+            "function": "sub_1807363db"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Drilling ***********************************"
+      },
+      {
+        "address": "0x180a26d60",
+        "references": [
+          {
+            "from": "0x18073ee93",
+            "function": "sub_18073ee51"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Rough Machining    ***********************************"
+      },
+      {
+        "address": "0x180a26ec0",
+        "references": [
+          {
+            "from": "0x18073ab43",
+            "function": "sub_18073aad1"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Finish Machining    ***********************************"
+      },
+      {
+        "address": "0x180a26fe0",
+        "references": [
+          {
+            "from": "0x18073d1f7",
+            "function": "sub_18073d16a"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Groove Rough Machining    ***********************************"
+      },
+      {
+        "address": "0x180a27120",
+        "references": [
+          {
+            "from": "0x18073c4fa",
+            "function": "sub_18073c48a"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Groove Finish Machining    ***********************************"
+      },
+      {
+        "address": "0x180a27330",
+        "references": [
+          {
+            "from": "0x18073fe16",
+            "function": "sub_18073fe0b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Threading    ***********************************"
+      },
+      {
+        "address": "0x180a27430",
+        "references": [
+          {
+            "from": "0x18073e1ee",
+            "function": "sub_18073e17b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Part Off Machining        ***********************************"
+      },
+      {
+        "address": "0x180a27570",
+        "references": [
+          {
+            "from": "0x18073ba26",
+            "function": "sub_18073ba1b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Turn Follow Curve Machining    ***********************************"
+      },
+      {
+        "address": "0x180a27ed0",
+        "references": [
+          {
+            "from": "0x18079aeb2",
+            "function": "sub_18079adbc"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Pocket Machine        ***********************************"
+      },
+      {
+        "address": "0x180a28220",
+        "references": [
+          {
+            "from": "0x1807b1529",
+            "function": "sub_1807b14b7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Face Top Machining       ***********************************"
+      },
+      {
+        "address": "0x180a28340",
+        "references": [
+          {
+            "from": "0x1807afa9f",
+            "function": "sub_1807af971"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Face Machining       ***********************************"
+      },
+      {
+        "address": "0x180a28450",
+        "references": [
+          {
+            "from": "0x1807b627c",
+            "function": "sub_1807b6174"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Profile Machine        ***********************************"
+      },
+      {
+        "address": "0x180a285b0",
+        "references": [
+          {
+            "from": "0x1807ba651",
+            "function": "sub_1807ba4d0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting T-Slot Machining        ***********************************"
+      },
+      {
+        "address": "0x180a286d0",
+        "references": [
+          {
+            "from": "0x1807b7db7",
+            "function": "sub_1807b7d52"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting ReMachining       ***********************************"
+      },
+      {
+        "address": "0x180a287d0",
+        "references": [
+          {
+            "from": "0x1807b414f",
+            "function": "sub_1807b4030"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Hole Profiling        ***********************************"
+      },
+      {
+        "address": "0x180a288e0",
+        "references": [
+          {
+            "from": "0x1807b28bf",
+            "function": "sub_1807b27a0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Hole Pocketing        ***********************************"
+      },
+      {
+        "address": "0x180a289f0",
+        "references": [
+          {
+            "from": "0x1807bbf88",
+            "function": "sub_1807bbe90"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Thread Milling        ***********************************"
+      },
+      {
+        "address": "0x180a28b00",
+        "references": [
+          {
+            "from": "0x1807be0ff",
+            "function": "sub_1807be09b"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Engrave Machine        ***********************************"
+      },
+      {
+        "address": "0x180a28c20",
+        "references": [
+          {
+            "from": "0x1807bfcf6",
+            "function": "sub_1807bfbf0"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Slot Machining        ***********************************"
+      },
+      {
+        "address": "0x180a28d30",
+        "references": [
+          {
+            "from": "0x18081a417",
+            "function": "sub_18081a3a2"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting V-Carve Machining        ***********************************"
+      },
+      {
+        "address": "0x180a28e50",
+        "references": [
+          {
+            "from": "0x1807b9114",
+            "function": "sub_1807b90b6"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting Saw Machining        ***********************************"
+      },
+      {
+        "address": "0x180a2d380",
+        "references": [
+          {
+            "from": "0x180803ad2",
+            "function": "sub_180803ac7"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Parallel Finish   ***********************************"
+      },
+      {
+        "address": "0x180a2d4a0",
+        "references": [
+          {
+            "from": "0x1808087dc",
+            "function": "sub_180808760"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Parallel Finish Regions   ***********************************"
+      },
+      {
+        "address": "0x180a2d5e0",
+        "references": [
+          {
+            "from": "0x180809350",
+            "function": "sub_1808092ed"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Projection Pocketing  ***********************************"
+      },
+      {
+        "address": "0x180a2d720",
+        "references": [
+          {
+            "from": "0x18080a549",
+            "function": "sub_18080a48e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Radial Rough  ***********************************"
+      },
+      {
+        "address": "0x180a2d840",
+        "references": [
+          {
+            "from": "0x180809f81",
+            "function": "sub_180809efe"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Radial Finish  ***********************************"
+      },
+      {
+        "address": "0x180a2d960",
+        "references": [
+          {
+            "from": "0x18080821b",
+            "function": "sub_18080818e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Create Round  ***********************************"
+      },
+      {
+        "address": "0x180a2da80",
+        "references": [
+          {
+            "from": "0x18080549d",
+            "function": "sub_18080542e"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting 4th Axis Engrave   ***********************************"
+      },
+      {
+        "address": "0x180a2db80",
+        "references": [
+          {
+            "from": "0x18080713d",
+            "function": "sub_180807120"
+          }
+        ],
+        "section": ".rdata",
+        "text": "Starting PATH4AxisProjectGenCutPattern ***********************************"
+      }
+    ],
+    "total": 49
+  },
+  "summary": "49 strings match \"^Starting .*\\*\".",
+  "confidence": "observed",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "builtin",
+    "engine_version": "0.6.1",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "data_sections_only",
+      "message": "only strings stored in the file are searched (absence is not proof)"
+    }
+  ],
+  "coverage": {
+    "status": "complete",
+    "examined": 49,
+    "total": 49
+  },
+  "locations": [],
+  "links": []
+}

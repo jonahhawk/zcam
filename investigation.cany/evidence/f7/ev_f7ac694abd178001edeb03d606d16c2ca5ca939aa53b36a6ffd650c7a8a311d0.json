@@ -1,0 +1,45 @@
+{
+  "id": "ev_f7ac694abd178001edeb03d606d16c2ca5ca939aa53b36a6ffd650c7a8a311d0",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1803d96f0"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1803d96f0",
+    "function": "FUN_1803d96f0",
+    "pseudo_code": "\r\nundefined8 FUN_1803d96f0(CXTPPropertyPage *param_1)\r\n\r\n{\r\n  double dVar1;\r\n  int iVar2;\r\n  CWnd *pCVar3;\r\n  undefined8 uVar4;\r\n  int *piVar5;\r\n  longlong lVar6;\r\n  uint uVar7;\r\n  ulonglong uVar8;\r\n  ulonglong uVar9;\r\n  ulonglong uVar10;\r\n  wchar_t *pwVar11;\r\n  ulonglong uVar12;\r\n  wchar_t *pwVar13;\r\n  ulonglong uVar14;\r\n  undefined4 uVar15;\r\n  float fVar16;\r\n  double dVar17;\r\n  double local_res8;\r\n  float local_res10 [2];\r\n  longlong local_res18;\r\n  \r\n  CXTPPropertyPage::OnInitDialog(param_1);\r\n  param_1[0x420] = (CXTPPropertyPage)0x0;\r\n  local_res10[0] = *(float *)(param_1 + 0x314);\r\n  local_res8 = (double)CONCAT44(local_res8._4_4_,*(undefined4 *)(param_1 + 0x31c));\r\n  FUN_1803d87d0(param_1);\r\n  pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x56c);\r\n  uVar10 = 0;\r\n  if (((pCVar3 != (CWnd *)0x0) && (lVar6 = *(longlong *)(param_1 + 0x418), lVar6 != 0)) &&\r\n     (uVar9 = uVar10, uVar8 = uVar10, 0 < *(longlong *)(lVar6 + 0x10))) {\r\n    do {\r\n      if (((longlong)uVar8 < 0) || (*(longlong *)(lVar6 + 0x10) <= (longlong)uVar8))\r\n      goto LAB_1803d9c26;\r\n      SendMessageW(*(HWND *)(pCVar3 + 0x40),0x143,0,\r\n                   *(LPARAM *)(*(longlong *)(lVar6 + 8) + uVar8 * 8));\r\n      uVar7 = (int)uVar9 + 1;\r\n      lVar6 = *(longlong *)(param_1 + 0x418);\r\n      uVar9 = (ulonglong)uVar7;\r\n      uVar8 = uVar8 + 1;\r\n    } while ((longlong)(int)uVar7 < *(longlong *)(lVar6 + 0x10));\r\n    if (uVar7 != 0) {\r\n      uVar4 = FUN_18041fa00(*(undefined8 *)(param_1 + 0x2e8));\r\n      FUN_180246d70(uVar4,&local_res18);\r\n      uVar9 = uVar10;\r\n      if ((local_res18 != 0) &&\r\n         (lVar6 = *(longlong *)(param_1 + 0x418), uVar9 = 0, uVar8 = uVar10, uVar12 = uVar10,\r\n         uVar14 = uVar10, 0 < *(longlong *)(lVar6 + 0x10))) {\r\n        do {\r\n          if (((longlong)uVar12 < 0) || (*(longlong *)(lVar6 + 0x10) <= (longlong)uVar12)) {\r\n                    /* WARNING: Subroutine does not return */\r\n            AfxThrowInvalidArgException();\r\n          }\r\n          iVar2 = ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n                  Compare((CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *)\r\n                          &local_res18,*(wchar_t **)(*(longlong *)(lVar6 + 8) + uVar12 * 8));\r\n          uVar9 = uVar8;\r\n          if (iVar2 == 0) {\r\n            uVar9 = uVar14;\r\n          }\r\n          uVar7 = (int)uVar14 + 1;\r\n          lVar6 = *(longlong *)(param_1 + 0x418);\r\n          uVar8 = uVar9;\r\n          uVar12 = uVar12 + 1;\r\n          uVar14 = (ulonglong)uVar7;\r\n        } while ((longlong)(int)uVar7 < *(longlong *)(lVar6 + 0x10));\r\n      }\r\n      SendMessageW(*(HWND *)(pCVar3 + 0x40),0x14e,(longlong)(int)uVar9,0);\r\n      ATL::CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>::\r\n      ~CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_>\r\n                ((CStringT<wchar_t,StrTraitMFC_DLL<wchar_t,ATL::ChTraitsCRT<wchar_t>_>_> *)\r\n                 &local_res18);\r\n    }\r\n  }\r\n  pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x56b);\r\n  if (((pCVar3 != (CWnd *)0x0) && (lVar6 = *(longlong *)(param_1 + 0x410), lVar6 != 0)) &&\r\n     (uVar9 = uVar10, 0 < *(longlong *)(lVar6 + 0x10))) {\r\n    do {\r\n      if (((longlong)uVar9 < 0) || (*(longlong *)(lVar6 + 0x10) <= (longlong)uVar9)) {\r\nLAB_1803d9c26:\r\n                    /* WARNING: Subroutine does not return */\r\n        AfxThrowInvalidArgException();\r\n      }\r\n      SendMessageW(*(HWND *)(pCVar3 + 0x40),0x143,0,\r\n                   *(LPARAM *)(*(longlong *)(lVar6 + 8) + uVar9 * 8));\r\n      uVar7 = (int)uVar10 + 1;\r\n      uVar10 = (ulonglong)uVar7;\r\n      lVar6 = *(longlong *)(param_1 + 0x410);\r\n      uVar9 = uVar9 + 1;\r\n    } while ((longlong)(int)uVar7 < *(longlong *)(lVar6 + 0x10));\r\n    if (uVar7 != 0) {\r\n      SendMessageW(*(HWND *)(pCVar3 + 0x40),0x14e,(longlong)*(int *)(param_1 + 0x300),0);\r\n    }\r\n  }\r\n  if (*(int *)(param_1 + 0x304) == 0) {\r\n    pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x44e);\r\n    CWnd::SetWindowTextW(pCVar3,L\"ft/min\");\r\n    pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x458);\r\n    pwVar13 = L\"in\";\r\n    CWnd::SetWindowTextW(pCVar3,L\"in\");\r\n    pwVar11 = L\"in/min\";\r\n  }\r\n  else {\r\n    pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x44e);\r\n    CWnd::SetWindowTextW(pCVar3,L\"m/min\");\r\n    pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x458);\r\n    pwVar13 = L\"mm\";\r\n    CWnd::SetWindowTextW(pCVar3,L\"mm\");\r\n    pwVar11 = L\"mm/min\";\r\n  }\r\n  pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x45e);\r\n  CWnd::SetWindowTextW(pCVar3,pwVar11);\r\n  pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0xefb);\r\n  CWnd::SetWindowTextW(pCVar3,pwVar11);\r\n  pCVar3 = CWnd::GetDlgItem((CWnd *)param_1,0x40f);\r\n  CWnd::SetWindowTextW(pCVar3,pwVar13);\r\n  dVar1 = DAT_180a95648;\r\n  if ((double)*(float *)(param_1 + 0x30c) <= DAT_180a95648) {\r\n    uVar4 = FUN_18041fd60(*(undefined8 *)(param_1 + 0x2e8));\r\n    piVar5 = (int *)FUN_1804628a0(uVar4);\r\n    if (piVar5 != (int *)0x0) {\r\n      iVar2 = *piVar5;\r\n      if (iVar2 == 3) {\r\n        dVar17 = 0.0;\r\n      }\r\n      else {\r\n        lVar6 = *(longlong *)(piVar5 + 6);\r\n        if (iVar2 == 2) {\r\n          dVar17 = *(double *)(lVar6 + 0x1330);\r\n        }\r\n        else if (iVar2 == 0) {\r\n          if (*(double *)(lVar6 + 0x938) <= 0.0) {\r\n            dVar17 = *(double *)(lVar6 + 0x918);\r\n          }\r\n          else {\r\n            dVar17 = *(double *)(lVar6 + 0xb78);\r\n          }\r\n        }\r\n        else {\r\n          dVar17 = *(double *)(lVar6 + 0x110);\r\n        }\r\n      }\r\n      *(float *)(param_1 + 0x30c) = (float)dVar17 + (float)dVar17;\r\n    }\r\n  }\r\n  if ((double)*(float *)(param_1 + 0x30c) <= dVar1) {\r\n    uVar15 = DAT_180a00f48;\r\n    if (*(int *)(param_1 + 0x304) != 0) {\r\n      uVar15 = DAT_180a958c0;\r\n    }\r\n    *(undefined4 *)(param_1 + 0x30c) = uVar15;\r\n  }\r\n  SendMessageW(*(HWND *)(param_1 + 0x360),0x465,0,0x20064);\r\n  SendMessageW(*(HWND *)(param_1 + 0x360),0x467,0,(ulonglong)*(ushort *)(param_1 + 0x308));\r\n  CWnd::UpdateData((CWnd *)param_1,0);\r\n  FUN_1803d9eb0(param_1);\r\n  FUN_1803da8d0(param_1);\r\n  FUN_1803d8970(param_1,local_res10,&local_res8);\r\n  lVar6 = FUN_18041fac0(*(undefined8 *)(param_1 + 0x2e8));\r\n  lVar6 = *(longlong *)(lVar6 + 0x1118);\r\n  if ((lVar6 == 0) || (*(double *)(lVar6 + 0x10138) <= 0.0)) {\r\n    fVar16 = local_res8._0_4_;\r\n  }\r\n  else {\r\n    fVar16 = (float)*(double *)(lVar6 + 0x10138);\r\n    iVar2 = *(int *)(param_1 + 0x304);\r\n    if (iVar2 != *(int *)(lVar6 + 0x2038)) {\r\n      if (iVar2 == 0) {\r\n        local_res8 = 0.0;\r\n        FUN_180680e80(3,(double)fVar16,0xe,&local_res8);\r\n        fVar16 = (float)local_res8;\r\n      }\r\n      else if (iVar2 == 1) {\r\n        local_res8 = 0.0;\r\n        FUN_180680e80(0xe,(double)fVar16,3,&local_res8);\r\n        fVar16 = (float)local_res8;\r\n      }\r\n    }\r\n  }\r\n  if (0.0 < fVar16) {\r\n    *(float *)(param_1 + 0x31c) = fVar16;\r\n    CWnd::UpdateData((CWnd *)param_1,0);\r\n    FUN_1803d9c80(param_1);\r\n  }\r\n  fVar16 = local_res10[0];\r\n  if ((lVar6 != 0) && (0.0 < *(double *)(lVar6 + 0xd908))) {\r\n    fVar16 = (float)*(double *)(lVar6 + 0xd908);\r\n  }\r\n  if (0.0 < fVar16) {\r\n    *(float *)(param_1 + 0x314) = fVar16;\r\n    CWnd::UpdateData((CWnd *)param_1,0);\r\n    FUN_1803d9d50(param_1);\r\n  }\r\n  CWnd::UpdateData((CWnd *)param_1,0);\r\n  CXTPPropertyPage::SetModified(param_1,1);\r\n  param_1[0x420] = (CXTPPropertyPage)0x1;\r\n  return 1;\r\n}\r\n\r\n",
+    "signature": "undefined8 FUN_1803d96f0(CXTPPropertyPage *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_1803d96f0 from the Deep engine (202 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1803d96f0"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}

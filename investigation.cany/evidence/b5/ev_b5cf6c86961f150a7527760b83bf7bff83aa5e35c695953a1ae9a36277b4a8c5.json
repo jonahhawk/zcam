@@ -1,0 +1,45 @@
+{
+  "id": "ev_b5cf6c86961f150a7527760b83bf7bff83aa5e35c695953a1ae9a36277b4a8c5",
+  "subject": {
+    "kind": "pe",
+    "sha256": "35fb2d854e268e18cb715efb279325e0f8a72b2efadeefd8eb08b53bd239ccf7",
+    "name": "RhinoCAM 2023 For Rhino8.0.rhp"
+  },
+  "operation": "native_function_pseudocode",
+  "params": {
+    "function": "0x1803d9d50"
+  },
+  "result": {
+    "engine": "ghidra",
+    "entry": "0x1803d9d50",
+    "function": "FUN_1803d9d50",
+    "pseudo_code": "\r\nvoid FUN_1803d9d50(CWnd *param_1)\r\n\r\n{\r\n  float fVar1;\r\n  CWnd *pCVar2;\r\n  undefined1 auStack_78 [32];\r\n  wchar_t local_58 [32];\r\n  ulonglong local_18;\r\n  \r\n  local_18 = DAT_180c08518 ^ (ulonglong)auStack_78;\r\n  CWnd::UpdateData(param_1,1);\r\n  if ((0.0 < *(float *)(param_1 + 0x408)) && (0.0 < *(float *)(param_1 + 0x30c))) {\r\n    fVar1 = DAT_1809b1748;\r\n    if (*(int *)(param_1 + 0x304) == 1) {\r\n      fVar1 = DAT_180a95900;\r\n    }\r\n    *(float *)(param_1 + 0x310) =\r\n         (float)(int)((double)(*(float *)(param_1 + 0x40c) * fVar1) /\r\n                     ((double)*(float *)(param_1 + 0x30c) * DAT_180a957a8));\r\n    FUN_1803d9f20(param_1);\r\n    *(float *)(param_1 + 0x318) =\r\n         (float)*(int *)(param_1 + 0x308) * *(float *)(param_1 + 0x408) *\r\n         *(float *)(param_1 + 0x310);\r\n    FUN_1803d9ef0(param_1);\r\n    pCVar2 = CWnd::GetDlgItem(param_1,0x577);\r\n    FUN_18009fe30(local_58,&DAT_180a6ea74,(int)*(float *)(param_1 + 0x310));\r\n    CWnd::SetWindowTextW(pCVar2,local_58);\r\n    pCVar2 = CWnd::GetDlgItem(param_1,0x47c);\r\n    FUN_18009fe30(local_58,L\"%.3f\",(double)*(float *)(param_1 + 0x318));\r\n    CWnd::SetWindowTextW(pCVar2,local_58);\r\n  }\r\n  FUN_180907b10(local_18 ^ (ulonglong)auStack_78);\r\n  return;\r\n}\r\n\r\n",
+    "signature": "void FUN_1803d9d50(CWnd *param_1);"
+  },
+  "summary": "Pseudo-C for FUN_1803d9d50 from the Deep engine (36 lines).",
+  "confidence": "derived",
+  "authority": "original-files",
+  "environment": {
+    "clean_room": false,
+    "engine": "ghidra",
+    "engine_version": "12.1.4",
+    "host": "windows-x86_64"
+  },
+  "limitations": [
+    {
+      "code": "deep_engine",
+      "message": "the pseudo-C comes from the external Deep engine (Ghidra), not the original source"
+    }
+  ],
+  "coverage": {
+    "status": "unknown"
+  },
+  "locations": [
+    {
+      "kind": "address",
+      "value": "0x1803d9d50"
+    }
+  ],
+  "links": [],
+  "carries_target_content": true
+}
