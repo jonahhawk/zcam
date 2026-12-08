@@ -69,7 +69,15 @@ fn style(post: PostKind, units: Units) -> Style {
     }
 }
 
+/// Every setup's operations as one program, setup after setup.
 pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
+    post_setups(job, paths, None)
+}
+
+/// The program of one setup (`only`), or of all of them in setup order. Each setup is written
+/// from its own work zero, in its own work offset; between two setups the spindle stops, the tool
+/// lifts and the program waits (M0) for the part to be set up again.
+pub fn post_setups(job: &Job, paths: &[(usize, Toolpath)], only: Option<usize>) -> String {
     let u = job.units;
     let k = 1.0 / u.factor();
     let st = style(job.post, u);
@@ -97,21 +105,51 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
     let mut cur_tool: Option<usize> = None;
     // Where the previous operation left the tool.
     let mut at: Option<[f64; 3]> = None;
-    // A length, and a position along X (0), Y (1) or Z (2): positions are measured from the job's origin.
+    // A length or a position in the program's units. Positions are in the setup's own
+    // coordinates (`Setup::to_work`): measured from its work zero, along its axes.
     let c = |v: f64| num(v * k, st.places);
-    let org = job.origin;
-    let at_x = |v: f64| num((v - org[0]) * k, st.places);
-    let at_y = |v: f64| num((v - org[1]) * k, st.places);
-    let at_z = |v: f64| num((v - org[2]) * k, st.places);
-    for (oi, tp) in paths {
+    let (at_x, at_y, at_z) = (c, c, c);
+    let setups = job.setup_list();
+    // Setup after setup; inside a setup, in the order given.
+    let mut order: Vec<&(usize, Toolpath)> =
+        paths.iter().filter(|(oi, tp)| !tp.moves.is_empty() && job.ops.get(*oi).is_some_and(|op| only.is_none_or(|s| job.setup_index(op) == s))).collect();
+    order.sort_by_key(|(oi, _)| job.setup_index(&job.ops[*oi]));
+    // Work offsets are named once any setup uses another than G54 (Haas and Fanuc always name theirs).
+    let say_wcs = setups.iter().any(|s| s.wcs != 54);
+    let mut cur_setup: Option<usize> = None;
+    for (oi, tp) in order {
         let op = &job.ops[*oi];
-        if tp.moves.is_empty() {
-            continue;
-        }
         let Some(tool) = job.tools.get(op.tool) else { continue };
+        let si = job.setup_index(op);
+        let setup = &setups[si];
+        if cur_setup != Some(si) {
+            if cur_setup.is_some() {
+                // The next setup: everything stops until the operator has set the part up again.
+                o.line("M5");
+                match job.post {
+                    PostKind::Haas | PostKind::Fanuc => {
+                        o.line("G91G28Z0");
+                        o.line("G90");
+                    }
+                    PostKind::Mach3 => o.line(&format!("G53 G00 Z{}", num(MACH3_TRAVEL_Z, 4))),
+                    PostKind::Grbl => {}
+                }
+                o.line("M0");
+                cur_tool = None;
+                at = None;
+            }
+            if setups.len() > 1 {
+                o.line(&format!("(Setup {}: {})", si + 1, setup.name.replace(['(', ')'], "")));
+            }
+            if say_wcs && !st.fanuc {
+                o.line(&setup.wcs_code());
+            }
+            cur_setup = Some(si);
+        }
+        let w = |p: [f64; 3]| setup.to_work(p);
         o.line(&format!("({})", op.name.replace(['(', ')'], "")));
         let rpm = op.spindle.min(if job.max_spindle > 0.0 { job.max_spindle } else { f64::MAX }).round();
-        let first = tp.moves[0].p;
+        let first = w(tp.moves[0].p);
         if cur_tool != Some(op.tool) {
             if cur_tool.is_some() {
                 o.line("M5");
@@ -124,7 +162,7 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
                 PostKind::Haas | PostKind::Fanuc => {
                     o.line(&format!("(Tool Diameter = {} Length = {} )", c(tool.dia), c(tool.length)));
                     o.line(&format!("{}T{}M6", units_code, tool.number));
-                    o.line("G54");
+                    o.line(&setup.wcs_code());
                     o.line(&format!("S{}M3", rpm));
                     o.line(&format!("G90G0X{}Y{}", at_x(first[0]), at_y(first[1])));
                     o.line(&format!("G43Z{}H{}", at_z(first[2]), tool.number));
@@ -164,9 +202,10 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
         let mut last_f = f64::NAN;
         if matches!(op.kind, OpKind::Drill | OpKind::Tap) && st.cycles && !tp.holes.is_empty() {
             // Canned cycles: G81 drill, G82 dwell, G83 peck, G73 chip break, G84 tap, G85 bore.
-            let bottom = op.top_z - op.depth;
-            let r = op.top_z + 2.0;
-            let safe = job.stock.top().max(op.top_z) + job.clearance;
+            let zero = setup.origin[2];
+            let bottom = op.top_z - op.depth - zero;
+            let r = op.top_z + 2.0 - zero;
+            let safe = job.stock.top().max(op.top_z) + job.clearance - zero;
             let f = num(op.feed * k, fp);
             let peck_ok = op.peck > 0.0 && op.peck < op.depth;
             let dwell = if job.post == PostKind::Fanuc { format!("{}", (op.dwell * 1000.0).round()) } else { num(op.dwell, 3) };
@@ -176,7 +215,8 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
             // one left in G99 mode does not drag the tool from hole to hole just above the stock.
             let ret = "G98";
             for (i, h) in tp.holes.iter().enumerate() {
-                let xy = format!("X{}{}Y{}", at_x(h.x), sep, at_y(h.y));
+                let hp = w([h.x, h.y, 0.0]);
+                let xy = format!("X{}{}Y{}", at_x(hp[0]), sep, at_y(hp[1]));
                 if i == 0 {
                     let zr = format!("Z{}{}R{}", at_z(bottom), sep, at_z(r));
                     let (code, extra) = match (op.kind, op.cycle) {
@@ -204,7 +244,8 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
             o.line("G80");
             // The cycle returns to the height it started from.
             if let Some(h) = tp.holes.last() {
-                at = Some([h.x, h.y, safe]);
+                let hp = w([h.x, h.y, 0.0]);
+                at = Some([hp[0], hp[1], safe]);
             }
             continue;
         }
@@ -214,7 +255,7 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
                 s.push_str(if g == 0 { st.rapid } else { st.linear });
             }
             for &i in axes {
-                let place = |v: f64| num((v - org[i]) * k, st.places);
+                let place = |v: f64| num(v * k, st.places);
                 let v = place(p[i]);
                 if last[i].is_nan() || place(last[i]) != v {
                     if !s.is_empty() {
@@ -248,17 +289,18 @@ pub fn post(job: &Job, paths: &[(usize, Toolpath)]) -> String {
                 MoveKind::Plunge => (1, op.plunge_feed),
                 MoveKind::Cut | MoveKind::Span => (1, op.feed),
             };
+            let p = w(m.p);
             if g == 0 && st.split_rapids {
                 // Up first when rising, across first when going down.
-                if m.p[2] >= last[2] {
-                    emit(&mut o, 0, m.p, &mut last, &mut last_g, &mut last_f, f, &[2]);
-                    emit(&mut o, 0, m.p, &mut last, &mut last_g, &mut last_f, f, &[0, 1]);
+                if p[2] >= last[2] {
+                    emit(&mut o, 0, p, &mut last, &mut last_g, &mut last_f, f, &[2]);
+                    emit(&mut o, 0, p, &mut last, &mut last_g, &mut last_f, f, &[0, 1]);
                 } else {
-                    emit(&mut o, 0, m.p, &mut last, &mut last_g, &mut last_f, f, &[0, 1]);
-                    emit(&mut o, 0, m.p, &mut last, &mut last_g, &mut last_f, f, &[2]);
+                    emit(&mut o, 0, p, &mut last, &mut last_g, &mut last_f, f, &[0, 1]);
+                    emit(&mut o, 0, p, &mut last, &mut last_g, &mut last_f, f, &[2]);
                 }
             } else {
-                emit(&mut o, g, m.p, &mut last, &mut last_g, &mut last_f, f, &[0, 1, 2]);
+                emit(&mut o, g, p, &mut last, &mut last_g, &mut last_f, f, &[0, 1, 2]);
             }
         }
         // Every operation ends with the tool lifted clear.

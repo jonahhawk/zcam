@@ -34,6 +34,13 @@ corner-radius mills, 90° and 60° V-carving bits, 30° engraving bits) with flu
 2.5 × diameter. The V-carving and engraving bits were added to the metric library as well.
 New jobs start in inches with the Mach3 post (`data::starter_job`).
 
+Both libraries also have four-flute finishing end mills and T-slot cutters. Every tool has a category
+(`Tool::category`, `TOOL_CATEGORIES`): Flat / Roughing, Flat / Finish, Ball, V-Groove, T-Slot, Carving,
+Engraving, Corner Radius, Drill. A tool without one of its own gets it from its type and size
+(`Tool::category_for`): flat mills with three or more flutes finish and the others rough; ball mills
+up to 1/8" (3.2 mm) are carving tools (there is no tapered-ball shape); V-bits of 30° or less engrave,
+wider ones are V-groove. The catalog lists the library by category, each from the smallest tool up.
+
 ## Simulation
 Two stock models to switch between. The height map (Z-map, a single-direction dexel model) suits
 plain 3-axis work but cannot show undercuts (T-slots) or what is below a floor; `sim::Quality` sets
@@ -224,11 +231,36 @@ are `Span` moves. A hole is an opening with no surface under it that the part en
 pit, with or without a bottom, narrower than 1.5 tool diameters with higher ground all round it. The
 same setting turns the spanning of holes in boundary faces on and off.
 
-## Program origin
-`Job::origin` is the point of the model (mm) that is X0 Y0 Z0 in the program. Toolpaths, the simulation
-and the display stay in model coordinates; only `post` subtracts it, from every position it writes (not
-from lengths such as peck depths, and not from Mach3's machine-coordinate G53 lift). In the plug-in it is
-set in the Job tab by typing or picking a point (`ZCAMSetOrigin`) and drawn as three short axes.
+## Setups and work zero
+A job is one machine, post, stock and set of fixtures, and one or more setups (`Job::setups`). A setup
+is a group of operations (`Operation::setup`) with its own work zero: `Setup::origin`, the point of the
+model (mm) that is X0 Y0 Z0 in its program; `Setup::rotation`, the direction of the program's X axis in
+degrees from the model's, turned about Z; and `Setup::wcs`, the work offset (G54 to G59). A new setup's
+zero is the model's 0,0,0. The axis can only turn about Z: toolpaths are always made with the tool along
+the model's Z, so a setup cannot tilt the part.
+
+Toolpaths, the simulation and the display stay in model coordinates; only `post` uses the work zero
+(`Setup::to_work`), for every position it writes (not for lengths such as peck depths, and not for
+Mach3's machine-coordinate G53 lift). `post` writes the setups in order: a `(Setup n: name)` comment
+when there is more than one, the work offset (always for Haas and Fanuc; for GRBL and Mach3 once any
+setup uses another than G54), then the setup's operations. Between two setups the spindle stops, the
+tool lifts, and the program waits (`M0`) for the part to be set up again; the next setup starts with a
+full tool call. `post_setups(.., Some(i))` writes one setup as a program of its own; the `generate`
+command answers with both (`gcode`, and `gcode_setups` for a file per setup).
+
+A job saved before setups existed has none: it is one setup with its zero at the old `Job::origin`
+(`Job::setup_list`; the plug-in turns it into a real setup when it loads the job).
+
+In the plug-in the Operations tab is the job's tree: machine, post, stock, fixtures, then each setup
+with its **Work Zero** as the first item and its operations after it. The plug-in keeps `Job::ops`
+listed setup by setup (`CamSession.NormalizeSetups`), so the list, the simulation and the program all
+run in the same order. Each work zero is drawn as three short axes; `ZCAMSetOrigin` picks the zero of
+the setup being worked in. A flat drawing (curves only, no part) has no height of its own, so the
+plug-in puts the top of its stock at the first setup's zero Z (plus the extra on top), and operations
+that start at the stock's top follow it there.
+
+Fixtures (`rhino_fixtures` in the plug-in's job, picked with `ZCAMPickFixtures`) are objects every
+operation keeps away from: they are added to each operation's own avoid objects.
 
 ## Job offsets in the plug-in
 Stock margin, extra stock on top and the avoid clearances of new operations belong to the job
@@ -355,3 +387,10 @@ and for the stock-aware link lowering; the solid model is what shows undercuts a
   as `Span` moves afterwards (`mark_spans`). Holding tabs are kept for the last level only.
 - The other "Use model" operations (engraving, slots, holes, profiles outside or on the curve)
   still use `follow_model`.
+- Floors that are not level (sloping, curved, doubly curved): the levels leave steps up to a
+  step-down high on them, so a pocket ends with `surface_pass`: its rings once more, riding on the
+  model's surface (drop-cutter heights of a tool two cells fatter, so nothing is gouged and it
+  stays up beside upright walls), only along the stretches where the surface lies more than
+  0.05 mm below the level that was cut there. A pocket with level floors only gets no such pass.
+  Stock to leave is left sideways on walls and slopes, not on level ground. Inside profiles
+  do not get this pass.

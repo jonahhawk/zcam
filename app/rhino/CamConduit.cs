@@ -97,17 +97,28 @@ namespace ZCam
 
         void DrawOrigin(DrawEventArgs e)
         {
-            // The program's origin (X0 Y0 Z0): three short axes, always the same size on screen.
-            if (!(CamSession.Job?["origin"] is JsonArray org) || org.Count != 3 || e.RhinoDoc == null) return;
+            // Each setup's work zero (X0 Y0 Z0) with its axes, always the same size on screen. The
+            // one being worked in is drawn strongest.
+            if (CamSession.Job == null || e.RhinoDoc == null) return;
+            var setups = CamSession.Setups;
             double toModel = 1.0 / CamSession.Scale(e.RhinoDoc);
-            var o = new Point3d((double)org[0] * toModel, (double)org[1] * toModel, (double)org[2] * toModel);
-            e.Viewport.GetWorldToScreenScale(o, out double pixels);
-            double len = pixels > 1e-12 ? 45.0 / pixels : 1.0;
-            e.Display.DrawLine(new Line(o, o + Vector3d.XAxis * len), Color.FromArgb(230, 40, 40), 3);
-            e.Display.DrawLine(new Line(o, o + Vector3d.YAxis * len), Color.FromArgb(40, 200, 40), 3);
-            e.Display.DrawLine(new Line(o, o + Vector3d.ZAxis * len), Color.FromArgb(60, 110, 255), 3);
-            e.Display.DrawPoint(o, PointStyle.RoundControlPoint, 5, Color.White);
-            e.Display.Draw2dText("X0 Y0 Z0", Color.White, o, false, 12);
+            for (int i = 0; i < setups.Count; i++)
+            {
+                if (!(setups[i]?["origin"] is JsonArray org) || org.Count != 3) continue;
+                bool current = i == CamSession.SelectedSetup;
+                var o = new Point3d((double)org[0] * toModel, (double)org[1] * toModel, (double)org[2] * toModel);
+                double turn = RhinoMath.ToRadians((double)(setups[i]["rotation"] ?? 0.0));
+                var x = new Vector3d(Math.Cos(turn), Math.Sin(turn), 0);
+                var y = new Vector3d(-Math.Sin(turn), Math.Cos(turn), 0);
+                e.Viewport.GetWorldToScreenScale(o, out double pixels);
+                double len = pixels > 1e-12 ? (current ? 45.0 : 28.0) / pixels : 1.0;
+                int thick = current ? 3 : 1;
+                e.Display.DrawLine(new Line(o, o + x * len), Color.FromArgb(230, 40, 40), thick);
+                e.Display.DrawLine(new Line(o, o + y * len), Color.FromArgb(40, 200, 40), thick);
+                e.Display.DrawLine(new Line(o, o + Vector3d.ZAxis * len), Color.FromArgb(60, 110, 255), thick);
+                e.Display.DrawPoint(o, PointStyle.RoundControlPoint, current ? 5 : 3, Color.White);
+                e.Display.Draw2dText(setups.Count == 1 ? "X0 Y0 Z0" : $"Setup {i + 1} zero", current ? Color.White : Color.Silver, o, false, 12);
+            }
         }
 
         void DrawPaths(DrawEventArgs e)

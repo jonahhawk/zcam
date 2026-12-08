@@ -1313,7 +1313,12 @@ impl CamApp {
             changed |= row(ui, "Clearance above stock", |ui| len_edit(ui, &mut self.job.clearance, u));
             // Where the program's X0 Y0 Z0 is in the model.
             for (k, axis) in ["X", "Y", "Z"].iter().enumerate() {
-                changed |= row(ui, &format!("Program origin {axis}"), |ui| len_edit(ui, &mut self.job.origin[k], u));
+                // The first setup's work zero (a job from before setups: the job's own origin).
+                let zero = match self.job.setups.first_mut() {
+                    Some(su) => &mut su.origin[k],
+                    None => &mut self.job.origin[k],
+                };
+                changed |= row(ui, &format!("Work zero {axis}"), |ui| len_edit(ui, zero, u));
             }
             changed |= row(ui, "Travel low over machined areas", |ui| {
                 ui.checkbox(&mut self.job.stock_aware, "")

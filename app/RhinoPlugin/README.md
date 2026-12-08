@@ -28,11 +28,20 @@ Or drag `ZCAM\ZCAM.rhp` onto Rhino (or Tools ▸ Options ▸ Plug-ins ▸ Instal
    with the Mach3 post and 1/8", 1/4", 3/8" and 1/2" tools; once you pick metric, new jobs start metric.
 3. Job tab, **Pick part surfaces…** – surfaces, polysurfaces, SubDs or meshes to machine. The stock box
    is fitted around them (change the margin and press **Fit stock** to refit).
-4. Operations tab: **Add operation…** opens the gallery (2½ axis, hole and 3 axis). Pick an operation
-   in the list to edit it; the tick box switches it on or off. The diagram above the settings shows
+4. Operations tab: the machining job as a tree. A job is one machine, post, stock and set of fixtures
+   (all set in the Job tab) and one or more **setups**. A setup is a group of operations with its own
+   **Work Zero**, always its first item: the point in the model that is X0 Y0 Z0 in the setup's program
+   (the model's 0,0,0 until you type or **Pick…** another), the direction of the program's X axis (turned
+   about Z) and the work offset (G54 to G59). **＋ Setup** adds a setup; **＋ Operation…** opens the
+   gallery (2½ axis, hole and 3 axis) and adds to the setup you are in. ▲ ▼ move an operation (past the
+   end of its setup: into the next one) or a setup; **Copy** and **✕** work on either.
+   Pick an operation in the tree to edit it; the box at the right switches it on or off (a setup's box:
+   all of its operations). The diagram above the settings shows
    how the operation cuts, and changes to explain whichever setting the mouse is on.
-5. For operations that need regions or drive curves: **Curves / edges ▸ Pick…** and click curves or
-   surface edges (closed curves are regions, open curves are followed). Circles stay circles, so
+5. For operations that need regions or drive curves: **Curves / edges ▸ Pick…** and click curves,
+   surface edges or faces (closed curves are regions, open curves are followed). Edges and curves whose
+   ends meet are joined into one loop or chain, also when they are picked in several goes; a face gives
+   its outline and every hole in it. Circles stay circles, so
    **Circles Ø** can add every hole of a size (or a range of sizes) in one go.
    **Feature order** (every operation that works on curves or holes): as picked, shortest rapids, from any
    corner towards the opposite one, from the centre out or the outside in, left to right, right to left,
@@ -50,10 +59,13 @@ Or drag `ZCAM\ZCAM.rhp` onto Rhino (or Tools ▸ Options ▸ Plug-ins ▸ Instal
    **Profiling** can leave holding **tabs** at the bottom of the cut, *Rectangular* or *Triangular*, with a
    width and height. Place them *By spacing* (a distance apart) or *By count* (a number per profile), and
    optionally *Only on straight edges* longer than a given length, with a minimum and maximum number per edge.
-6. Any operation can be limited: **Boundary Curves ▸ Pick…** (closed curves or edges, drawn green)
+6. Any operation can be limited: **Boundary Curves ▸ Pick…** (closed curves, edges that form a loop, or faces, drawn green)
    keeps the tool inside them, and **Boundary Surfaces ▸ Pick…** (drawn see-through green) keeps it to the picked surfaces or single faces
    of a polysurface (Ctrl+Shift+click a face). Faces work even without picking a whole part.
-7. Tools tab: the job's tools, **Add** from the library, and the editor for the selected tool.
+7. Tools tab: the job's tools by category, **Add** from the library, and the editor for the selected tool.
+   The library is in categories, each from the smallest tool to the largest: Flat / Roughing (two flutes),
+   Flat / Finish (four flutes), Ball, V-Groove (90° and 60°), T-Slot, Carving (ball mills up to 1/8"),
+   Engraving (30°), Corner Radius and Drill. A tool's **Category** can be changed in its editor.
    **Avoid ▸ Pick…** takes curves or 3D objects (clamps, fixtures) the tool must keep away from, drawn as
    see-through red volumes. The tool's edge stays the *Avoid clearance X/Y* away from them sideways
    (default 1/4 in or 6 mm). Over an avoided object the tool tip stays the *Avoid clearance Z* above its top
@@ -76,7 +88,8 @@ Or drag `ZCAM\ZCAM.rhp` onto Rhino (or Tools ▸ Options ▸ Plug-ins ▸ Instal
    point of new documents and sessions; **Use global defaults** makes the document follow those again.
    The window itself uses Rhino's appearance colours (light or dark).
 10. **Generate** draws the toolpaths in the viewports, **Simulate** shows the cut stock,
-   **Post G-code…** saves the program, **Bake** adds the toolpaths as polylines.
+   **Post G-code…** saves the program (with several setups: all of them in one file, where the program
+   stops with M0 between setups, or one file per setup; **Post this setup…** on a setup saves just that one), **Bake** adds the toolpaths as polylines.
 
 **Travel low over machined areas** (Job tab, on by default): the stock is followed as it is cut, by the
 operations before and by the earlier levels of the same operation. Between cuts the tool lifts only as far

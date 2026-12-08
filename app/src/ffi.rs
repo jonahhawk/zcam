@@ -146,7 +146,13 @@ fn catalog() -> Value {
             })
         })
         .collect();
-    let lib = |u: Units| -> Vec<Value> { data::library(u).iter().map(|l| serde_json::to_value(data::tool_from_lib(l, 0, u)).unwrap_or(Value::Null)).collect() };
+    // Grouped by category, each from the smallest to the largest.
+    let lib = |u: Units| -> Vec<Value> {
+        let mut tools: Vec<Tool> = data::library(u).iter().map(|l| data::tool_from_lib(l, 0, u)).collect();
+        let rank = |t: &Tool| TOOL_CATEGORIES.iter().position(|c| *c == t.category()).unwrap_or(TOOL_CATEGORIES.len());
+        tools.sort_by(|a, b| rank(a).cmp(&rank(b)).then(a.dia.total_cmp(&b.dia)).then(b.angle.total_cmp(&a.angle)).then(a.corner_r.total_cmp(&b.corner_r)).then(a.flute_len.total_cmp(&b.flute_len)));
+        tools.iter().map(|t| serde_json::to_value(t).unwrap_or(Value::Null)).collect()
+    };
     let (library, library_inch) = (lib(Units::Mm), lib(Units::Inch));
     json!({
         "ops": ops,
@@ -154,6 +160,7 @@ fn catalog() -> Value {
         "posts": PostKind::ALL.iter().map(|p| json!({"id": p, "label": p.label()})).collect::<Vec<_>>(),
         "cycles": DrillCycle::ALL.iter().map(|c| json!({"id": c, "label": c.label()})).collect::<Vec<_>>(),
         "tool_kinds": ToolKind::ALL.iter().map(|t| json!({"id": t, "label": t.label()})).collect::<Vec<_>>(),
+        "tool_categories": TOOL_CATEGORIES,
         "library": library,
         "library_inch": library_inch,
     })
@@ -550,6 +557,12 @@ fn generate(job: &Job, req: &Value) -> Value {
     let mut out = json!({"paths": paths_json(&results)});
     if req["post"].as_bool().unwrap_or(false) {
         out["gcode"] = Value::String(crate::post::post(job, &results));
+        // Each setup's own program, for one file per setup (setups with nothing to cut are left out).
+        let setups = job.setup_list();
+        out["gcode_setups"] = (0..setups.len())
+            .filter(|&si| results.iter().any(|(oi, tp)| job.setup_index(&job.ops[*oi]) == si && !tp.moves.is_empty()))
+            .map(|si| json!({"setup": si, "name": setups[si].name, "gcode": crate::post::post_setups(job, &results, Some(si))}))
+            .collect();
     }
     if req["simulate"].as_bool().unwrap_or(false) {
         let refs: Vec<(usize, &Toolpath)> = results.iter().map(|(i, tp)| (*i, tp)).collect();
@@ -1928,7 +1941,7 @@ mod tests {
         assert!(!g.contains("X30 Y20"));
         // The program is written from the job's origin: the same paths, other numbers.
         let mut moved = req.clone();
-        moved["job"]["origin"] = json!([10.0, 20.0, 5.0]);
+        moved["job"]["setups"] = json!([{"name": "Default", "origin": [10.0, 20.0, 5.0]}]);
         let ans2: Value = serde_json::from_str(&call(&moved.to_string())).unwrap();
         assert_eq!(ans2["paths"], ans["paths"], "the origin does not move the toolpaths");
         let g2 = ans2["gcode"].as_str().unwrap();
@@ -1936,5 +1949,60 @@ mod tests {
         assert!(g2.contains("G53 G00 Z-0.5"));
         let zs = |g: &str| -> Vec<f64> { g.lines().filter(|l| l.starts_with("G00 Z")).map(|l| l[5..].trim().parse().unwrap()).collect() };
         assert!(zs(g).len() > 2 && zs(g).iter().zip(zs(g2)).all(|(a, b)| (a - 5.0 - b).abs() < 1e-3), "heights are measured from the origin");
+        // A job from before setups existed: one setup, with its zero at the job's origin.
+        let mut old = req.clone();
+        old["job"].as_object_mut().unwrap().remove("setups");
+        old["job"]["origin"] = json!([10.0, 20.0, 5.0]);
+        let ans3: Value = serde_json::from_str(&call(&old.to_string())).unwrap();
+        assert_eq!(ans3["gcode"], ans2["gcode"]);
+        assert_eq!(ans3["gcode_setups"].as_array().unwrap().len(), 1);
+    }
+
+    /// Operations grouped in setups: each setup is posted from its own work zero, in its own
+    /// work offset, as one program or as a program per setup.
+    #[test]
+    fn setups_have_their_own_work_zero() {
+        let mut job = data::starter_job(Units::Mm);
+        job.post = PostKind::Mach3;
+        job.setups = vec![Setup::new("Top", [0.0; 3]), Setup { name: "Side".into(), origin: [10.0, 20.0, 5.0], rotation: 90.0, wcs: 55 }];
+        let mut a = data::default_op(OpKind::Drill, &job);
+        a.name = "Drill A".into();
+        a.regions = vec![1];
+        let mut b = a.clone();
+        b.name = "Drill B".into();
+        b.setup = 1;
+        // Out of order on purpose: the program goes setup by setup.
+        job.ops = vec![b, a];
+        let req = json!({"cmd": "generate", "job": job, "post": true});
+        let ans: Value = serde_json::from_str(&call(&req.to_string())).unwrap();
+        let g = ans["gcode"].as_str().unwrap();
+        let (top, side) = (g.find("(Setup 1: Top)").expect(g), g.find("(Setup 2: Side)").expect(g));
+        assert!(top < side && g.find("(Drill A)").unwrap() < side && g.find("(Drill B)").unwrap() > side, "{g}");
+        assert!(g[top..side].contains("G54") && g[side..].contains("G55"), "{g}");
+        assert!(g[top..side].contains("
+M0
+"), "the program waits between setups: {g}");
+        // The hole at (-44, -29): as it is in the first setup; from (10, 20), with X along the
+        // model's Y, in the second.
+        assert!(g[top..side].contains("X-44 Y-29"), "{g}");
+        assert!(g[side..].contains("X-49 Y54"), "{g}");
+        let each = ans["gcode_setups"].as_array().unwrap();
+        assert_eq!(each.len(), 2);
+        let (g1, g2) = (each[0]["gcode"].as_str().unwrap(), each[1]["gcode"].as_str().unwrap());
+        assert!(g1.contains("(Drill A)") && !g1.contains("(Drill B)") && !g1.contains("
+M0
+") && g1.trim_end().ends_with("M30"), "{g1}");
+        assert!(g2.contains("(Drill B)") && !g2.contains("(Drill A)") && g2.contains("G55") && g2.contains("X-49 Y54"), "{g2}");
+        // The library is listed by category, each from the smallest tool to the largest.
+        let cat: Value = serde_json::from_str(&call(r#"{"cmd":"catalog"}"#)).unwrap();
+        let cats: Vec<&str> = cat["tool_categories"].as_array().unwrap().iter().map(|c| c.as_str().unwrap()).collect();
+        for key in ["library", "library_inch"] {
+            let lib = cat[key].as_array().unwrap();
+            let rank = |t: &Value| cats.iter().position(|c| *c == t["category"].as_str().unwrap()).unwrap();
+            assert!(lib.windows(2).all(|w| rank(&w[0]) < rank(&w[1]) || (rank(&w[0]) == rank(&w[1]) && w[0]["dia"].as_f64() <= w[1]["dia"].as_f64())), "{key} is not in order");
+            for c in ["Flat / Roughing", "Flat / Finish", "Ball", "V-Groove", "T-Slot", "Carving", "Engraving"] {
+                assert!(lib.iter().any(|t| t["category"] == c), "{key} has no {c} tools");
+            }
+        }
     }
 }

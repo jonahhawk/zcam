@@ -14,7 +14,7 @@ namespace ZCam
     /// It is one of Rhino's own panels, so it docks, tabs with other panels or floats, and Rhino
     /// puts it back where it was (and as big as it was) the next time it starts.</summary>
     [System.Runtime.InteropServices.Guid("b7e4c2a1-5d3f-4e8a-9c16-2f7a8d0e4b93")]
-    public class CamForm : Panel, Rhino.UI.IPanel
+    public partial class CamForm : Panel, Rhino.UI.IPanel
     {
         static CamForm _open;
         static int _tab = 1;
@@ -25,6 +25,16 @@ namespace ZCam
         // The diagrams on screen; they redraw when a value is edited.
         DiagramView _opDiagram, _toolDiagram, _jobDiagram;
         ToolPreview _toolShape;
+
+        /// <summary>The panel's native window handle (zero when there is none yet).</summary>
+        internal static IntPtr Handle
+        {
+            get
+            {
+                try { return _open != null && !_open.IsDisposed ? _open.NativeHandle : IntPtr.Zero; }
+                catch { return IntPtr.Zero; }
+            }
+        }
 
         public static void ShowWindow()
         {
@@ -115,8 +125,8 @@ namespace ZCam
         {
             var doc = Doc;
             if (doc == null) return;
-            // Nothing typed is lost when the boxes are replaced.
-            TakeEdits();
+            // Nothing typed is lost when the boxes are replaced (unless they are another document's).
+            if (CamSession.Job != null && CamSession.DocSerial == doc.RuntimeSerialNumber) TakeEdits();
             _boxes.Clear();
             try
             {
@@ -274,7 +284,15 @@ namespace ZCam
             foreach (JsonObject p in posts) post.Items.Add((string)p["label"]);
             post.SelectedIndex = Math.Max(0, posts.Select(p => (string)p["id"]).ToList().IndexOf((string)job["post"]));
             post.SelectedIndexChanged += (s, e) => { job["post"] = (string)posts[post.SelectedIndex]["id"]; Save(); };
-            t.AddRow(L("Machine (post)"), post);
+            var machine = new TextBox { Text = (string)job["machine"] ?? "", PlaceholderText = "3 Axis", ToolTip = "The machine's name, for the job's list. The post decides the G-code." };
+            machine.LostFocus += (s, e) =>
+            {
+                if (machine.Text == ((string)job["machine"] ?? "")) return;
+                job["machine"] = machine.Text;
+                Save();
+            };
+            t.AddRow(L("Machine"), machine);
+            t.AddRow(L("Post"), post);
             t.AddRow(L("Max spindle (RPM)"), Num((double)job["max_spindle"], 0, v => job["max_spindle"] = v, 0));
             var low = new CheckBox
             {
@@ -285,17 +303,13 @@ namespace ZCam
             t.AddRow(L("Travel low over machined areas"), low);
             t.AddRow(L("Clearance above stock (" + u + ")"), Num((double)job["clearance"] / f, lp, v => job["clearance"] = v * f, 0));
 
-            // Where the program's X0 Y0 Z0 is in the model: anywhere. The toolpaths stay where they
-            // are; the G-code is written from this point.
-            var origin = CamSession.Origin();
-            var pickOrigin = Btn("Pick…", "Pick the point in the model that is X0 Y0 Z0 in the program");
-            pickOrigin.Click += (s, e) => RhinoApp.RunScript("_ZCAMSetOrigin", false);
-            var originRow = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 3, VerticalContentAlignment = VerticalAlignment.Center };
-            originRow.Items.Add(Num((double)origin[0] / f, lp, v => origin[0] = v * f));
-            originRow.Items.Add(pickOrigin);
-            t.AddRow(L("Program origin X (" + u + ")"), originRow);
-            t.AddRow(L("Program origin Y (" + u + ")"), Num((double)origin[1] / f, lp, v => origin[1] = v * f));
-            t.AddRow(L("Program origin Z (" + u + ")"), Num((double)origin[2] / f, lp, v => origin[2] = v * f));
+            // The job's fixtures: every operation keeps away from them, by its own avoid clearances.
+            int fixtures = CamSession.Fixtures().Count;
+            var pickFix = Btn("Pick…", "Pick the clamps, vises and other fixtures: every operation keeps away from them");
+            pickFix.Click += (s, e) => RhinoApp.RunScript("_ZCAMPickFixtures", false);
+            var clearFix = Btn("Clear");
+            clearFix.Click += (s, e) => { job["rhino_fixtures"] = new JsonArray(); Save(); Rebuild(); Redraw(); };
+            t.AddRow(L(fixtures == 0 ? "Fixtures: none" : $"Fixtures: {fixtures} object(s)"), Row(pickFix, clearFix));
 
             // The job's own offsets. They start from the Settings tab's defaults when the job is new
             // and are only changed here; zero is allowed.
@@ -322,136 +336,12 @@ namespace ZCam
             outer.Add(new Label { Text = $"Stock {(double)size[0] / f:0.###} × {(double)size[1] / f:0.###} × {(double)size[2] / f:0.###} {u}, top at Z {((double)min[2] + (double)size[2]) / f:0.###}", Wrap = WrapMode.Word });
             _jobDiagram = new DiagramView(110, "Clearance", (d, w, h) => Diagram(d, w, h, -1, -1));
             outer.Add(_jobDiagram);
+            outer.Add(new Label { Text = "The work zero (the program's X0 Y0 Z0) belongs to each setup: select Work Zero under the setup in the Operations tab.", Wrap = WrapMode.Word, TextColor = Theme.Disabled });
             outer.Add(null);
             return outer;
         }
 
         // ------------------------------------------------------------------ operations tab
-
-        class OpRow
-        {
-            public int Index;
-            public string Kind;
-            public string Text { get; set; }
-            public Action<bool> Toggle;
-            bool _on;
-            public bool? On
-            {
-                get => _on;
-                set
-                {
-                    if ((value ?? false) == _on) return;
-                    _on = value ?? false;
-                    Toggle?.Invoke(_on);
-                }
-            }
-            public OpRow(bool on) { _on = on; }
-        }
-
-        Control OpsTab()
-        {
-            var t = new DynamicLayout { DefaultSpacing = Gap, Padding = new Padding(5, 5, 5, 2) };
-            var ops = CamSession.Ops;
-            int sel = CamSession.SelectedOp;
-
-            Button B(string text, string tip, Action act)
-            {
-                var b = Btn(text, tip);
-                b.Click += (s, e) =>
-                {
-                    act();
-                    Save();
-                    Rebuild();
-                    Redraw();
-                };
-                return b;
-            }
-            var add = Btn("＋ Add operation…", "Choose from all 2½ axis, hole and 3 axis operations");
-            add.Click += (s, e) =>
-            {
-                string kind = new AddOpDialog().ShowModal(this);
-                if (string.IsNullOrEmpty(kind)) return;
-                CamSession.AddOp(kind);
-                Save();
-                Rebuild();
-            };
-            var bar = new StackLayout { Orientation = Orientation.Horizontal, Spacing = 3 };
-            bar.Items.Add(add);
-            bar.Items.Add(new StackLayoutItem(null, true));
-            bar.Items.Add(B("▲", "Move up", () => { if (sel > 0) { Swap(sel, sel - 1); CamSession.SelectedOp = sel - 1; } }));
-            bar.Items.Add(B("▼", "Move down", () => { if (sel >= 0 && sel + 1 < ops.Count) { Swap(sel, sel + 1); CamSession.SelectedOp = sel + 1; } }));
-            bar.Items.Add(B("Copy", "Duplicate the selected operation", () => { if (sel >= 0) { ops.Insert(sel + 1, ops[sel].Copy()); CamSession.SelectedOp = sel + 1; } }));
-            bar.Items.Add(B("✕", "Delete the selected operation", () =>
-            {
-                if (sel < 0) return;
-                ops.RemoveAt(sel);
-                CamSession.Results.Clear();
-                CamSession.SelectedOp = Math.Min(sel, ops.Count - 1);
-            }));
-            t.Add(bar);
-
-            // The list: on/off, icon, name and machining time.
-            var rows = new List<OpRow>();
-            for (int i = 0; i < ops.Count; i++)
-            {
-                var op = (JsonObject)ops[i];
-                var res = CamSession.Results.FirstOrDefault(r => r.Op == i);
-                string state = res == null ? "" : CamSession.StaleOps.Contains(i) ? "   ⟳ needs regeneration" : res.Moves.Count == 0 ? "   (empty)" : $"   ({res.Seconds / 60:0.0} min)";
-                rows.Add(new OpRow((bool)op["enabled"])
-                {
-                    Index = i,
-                    Kind = (string)op["kind"],
-                    Text = $"{i + 1}. {(string)op["name"]}{state}",
-                    Toggle = on => { op["enabled"] = on; Save(); Redraw(); },
-                });
-            }
-            const int iconSize = 20;
-            var grid = new GridView { ShowHeader = false, RowHeight = iconSize + 4, GridLines = GridLines.None, AllowMultipleSelection = false };
-            grid.Columns.Add(new GridColumn { DataCell = new CheckBoxCell { Binding = Binding.Property<OpRow, bool?>(r => r.On) }, Editable = true, Width = 24 });
-            var iconCell = new DrawableCell();
-            iconCell.Paint += (s, e) =>
-            {
-                if (e.Item is OpRow r) CamDraw.Draw(e.Graphics, CamDraw.Icon(r.Kind, iconSize), e.ClipRectangle.X + 2, e.ClipRectangle.Y + (e.ClipRectangle.Height - iconSize) / 2);
-            };
-            grid.Columns.Add(new GridColumn { DataCell = iconCell, Width = iconSize + 6 });
-            grid.Columns.Add(new GridColumn { DataCell = new TextBoxCell { Binding = Binding.Property<OpRow, string>(r => r.Text) }, Expand = true });
-            grid.DataStore = rows;
-            if (sel >= 0 && sel < rows.Count) grid.SelectedRow = sel;
-            grid.SelectionChanged += (s, e) =>
-            {
-                int i = grid.SelectedRow;
-                if (i < 0 || i == CamSession.SelectedOp) return;
-                CamSession.SelectedOp = i;
-                Application.Instance.AsyncInvoke(() => { Rebuild(); Redraw(); });
-            };
-            t.Add(grid, yscale: true);
-            Control below;
-            if (ops.Count == 0) below = new Panel { Padding = new Padding(5), Content = new Label { Text = "No operations yet. Press “Add operation…” to choose one.", Wrap = WrapMode.Word } };
-            else if (CamSession.SelectedOpJson != null) below = Scroll(OpEditor());
-            else below = new Panel();
-            // Drag the bar between the list and the settings to give the list more or less room.
-            var split = new Splitter
-            {
-                Orientation = Orientation.Vertical,
-                Panel1 = t,
-                Panel2 = below,
-                FixedPanel = SplitterFixedPanel.Panel1,
-                Panel1MinimumSize = 70,
-                Panel2MinimumSize = 80,
-                Position = _opsSplit,
-            };
-            split.PositionChanged += (s, e) => { if (split.Position >= 70) _opsSplit = split.Position; };
-            return split;
-        }
-
-        static void Swap(int a, int b)
-        {
-            var ops = CamSession.Ops;
-            var x = ops[a].Copy();
-            ops[a] = ops[b].Copy();
-            ops[b] = x;
-            CamSession.Results.Clear();
-        }
 
         /// <summary>Settings of the selected operation, under the diagram that explains them.</summary>
         Control OpEditor()
@@ -476,6 +366,27 @@ namespace ZCam
             var head = new TableLayout { Spacing = new Size(5, 0) };
             head.Rows.Add(new TableRow(CamDraw.IconView(kind, 28), new TableCell(name, true)));
             outer.Add(head);
+            var setups = CamSession.Setups;
+            if (setups.Count > 1)
+            {
+                var setupDd = new DropDown { ToolTip = "The setup this operation is machined in" };
+                for (int i = 0; i < setups.Count; i++) setupDd.Items.Add(CamSession.SetupTitle(i));
+                setupDd.SelectedIndex = CamSession.SetupOf(op);
+                setupDd.SelectedIndexChanged += (s, e) =>
+                {
+                    op["setup"] = setupDd.SelectedIndex;
+                    CamSession.SelectedSetup = setupDd.SelectedIndex;
+                    _collapsed.Remove(setupDd.SelectedIndex);
+                    // The operations are listed setup by setup.
+                    CamSession.NormalizeSetups();
+                    CamSession.SelectedOp = CamSession.Ops.IndexOf(op);
+                    Save();
+                    Application.Instance.AsyncInvoke(() => { Rebuild(); Redraw(); });
+                };
+                var setupRow = new TableLayout { Spacing = new Size(5, 0) };
+                setupRow.Rows.Add(new TableRow(L("Setup"), new TableCell(setupDd, true)));
+                outer.Add(setupRow);
+            }
 
             // Like the desktop app: the operation's overview, or the setting the mouse is on.
             var diagram = new DiagramView(128, null, (d, w, h) => Diagram(d, w, h, opIndex, -1));
@@ -496,7 +407,7 @@ namespace ZCam
             if ((bool)info["uses_regions"])
             {
                 var regs = (JsonArray)op["regions"];
-                var pick = Btn("Pick…", "Pick curves or surface edges: closed curves are regions, open curves are followed");
+                var pick = Btn("Pick…", "Pick curves, surface edges or faces: edges that meet are joined into a loop, a face gives its outline and holes. Closed curves are regions, open curves are followed");
                 pick.Click += (s, e) => RhinoApp.RunScript("_ZCAMPickRegions", false);
                 var clear = Btn("Clear");
                 clear.Click += (s, e) => { regs.Clear(); Save(); Rebuild(); Redraw(); };
@@ -520,7 +431,7 @@ namespace ZCam
             }
             {
                 var lim = op["containment"] as JsonArray ?? new JsonArray();
-                var pickLim = Btn("Pick…", "Pick closed boundary curves or edges: the tool stays inside them");
+                var pickLim = Btn("Pick…", "Pick closed boundary curves, edges that form a loop, or faces: the tool stays inside them");
                 pickLim.Click += (s, e) => RhinoApp.RunScript("_ZCAMPickLimit", false);
                 var clearLim = Btn("Clear");
                 clearLim.Click += (s, e) => { op["containment"] = new JsonArray(); Save(); Rebuild(); Redraw(); };
@@ -536,7 +447,8 @@ namespace ZCam
                 pickAvoid.Click += (s, e) => RhinoApp.RunScript("_ZCAMPickAvoid", false);
                 var clearAvoid = Btn("Clear");
                 clearAvoid.Click += (s, e) => { op["avoid"] = new JsonArray(); op["rhino_avoid"] = new JsonArray(); Save(); Rebuild(); Redraw(); };
-                geo.AddRow(L($"Avoid: {avoided}"), Row(pickAvoid, clearAvoid));
+                int fixed_ = CamSession.Fixtures().Count;
+                geo.AddRow(L(fixed_ > 0 ? $"Avoid: {avoided} (with {fixed_} fixture(s))" : $"Avoid: {avoided}"), Row(pickAvoid, clearAvoid));
                 if (avoided > 0)
                 {
                     var xy = Num((double)op["avoid_xy"] / f, lenPlaces, v => op["avoid_xy"] = v * f, 0);
@@ -699,6 +611,7 @@ namespace ZCam
         // ------------------------------------------------------------------ tools tab
 
         int _toolSel;
+        static string _libCat;
 
         Control ToolsTab()
         {
@@ -708,28 +621,60 @@ namespace ZCam
             var kindLabels = ((JsonArray)CamSession.Catalog["tool_kinds"]).ToDictionary(k => (string)k["id"], k => (string)k["label"]);
             var outer = new DynamicLayout { DefaultSpacing = Gap };
 
-            var list = new ListBox { Height = 118 };
-            foreach (JsonObject tl in tools)
-                list.Items.Add($"T{(int)tl["number"]}  {(string)tl["name"]}  ({(kindLabels.TryGetValue((string)tl["kind"], out string kl) ? kl : (string)tl["kind"])})");
+            // The job's tools by category, each from the smallest to the largest.
+            var cats = ((JsonArray)CamSession.Catalog["tool_categories"]).Select(c => (string)c).ToList();
+            int Rank(string c) => cats.Contains(c) ? cats.IndexOf(c) : cats.Count;
             _toolSel = Math.Max(0, Math.Min(_toolSel, tools.Count - 1));
-            if (tools.Count > 0) list.SelectedIndex = _toolSel;
+            var list = new ListBox { Height = 150 };
+            // The tool of each row; -1 for a category's heading.
+            var rowTool = new List<int>();
+            string heading = null;
+            foreach (int i in Enumerable.Range(0, tools.Count).OrderBy(i => Rank(CamSession.ToolCategory(tools[i]))).ThenBy(i => CamSession.ToolCategory(tools[i])).ThenBy(i => (double)tools[i]["dia"]))
+            {
+                var tl = (JsonObject)tools[i];
+                string cat = CamSession.ToolCategory(tl);
+                if (cat != heading)
+                {
+                    list.Items.Add("▸ " + cat);
+                    rowTool.Add(-1);
+                    heading = cat;
+                }
+                list.Items.Add($"      T{(int)tl["number"]}  {(string)tl["name"]}");
+                rowTool.Add(i);
+            }
+            if (tools.Count > 0) list.SelectedIndex = rowTool.IndexOf(_toolSel);
             list.SelectedIndexChanged += (s, e) =>
             {
-                if (list.SelectedIndex < 0 || list.SelectedIndex == _toolSel) return;
-                _toolSel = list.SelectedIndex;
+                int row = list.SelectedIndex;
+                if (row < 0 || row >= rowTool.Count || rowTool[row] < 0 || rowTool[row] == _toolSel) return;
+                _toolSel = rowTool[row];
                 Application.Instance.AsyncInvoke(Rebuild);
             };
             outer.Add(list);
 
-            // The library follows the job's units: metric or fractional-inch tools.
+            // The library follows the job's units: metric or fractional-inch tools. It is listed by
+            // category, each from the smallest tool to the largest.
             var lib = CamSession.Library;
+            var libCats = cats.Where(c => lib.Any(l => (string)l["category"] == c)).ToList();
+            if (!libCats.Contains(_libCat)) _libCat = libCats.FirstOrDefault();
+            var catDd = new DropDown { ToolTip = "The kind of tool" };
+            foreach (string c in libCats) catDd.Items.Add(c);
+            catDd.SelectedIndex = Math.Max(0, libCats.IndexOf(_libCat));
+            catDd.SelectedIndexChanged += (s, e) =>
+            {
+                if (catDd.SelectedIndex < 0 || libCats[catDd.SelectedIndex] == _libCat) return;
+                _libCat = libCats[catDd.SelectedIndex];
+                Application.Instance.AsyncInvoke(Rebuild);
+            };
+            var inCat = lib.OfType<JsonObject>().Where(l => (string)l["category"] == _libCat).ToList();
             var libDd = new DropDown();
-            foreach (JsonObject l in lib) libDd.Items.Add((string)l["name"]);
-            libDd.SelectedIndex = 0;
+            foreach (JsonObject l in inCat) libDd.Items.Add((string)l["name"]);
+            libDd.SelectedIndex = inCat.Count > 0 ? 0 : -1;
             var addTool = Btn("＋ Add", CamSession.Imperial ? "Add this tool from the inch library" : "Add this tool from the metric library");
             addTool.Click += (s, e) =>
             {
-                var nt = (JsonObject)lib[libDd.SelectedIndex].Copy();
+                if (libDd.SelectedIndex < 0) return;
+                var nt = (JsonObject)inCat[libDd.SelectedIndex].Copy();
                 nt["number"] = tools.Select(x => (int)x["number"]).DefaultIfEmpty(0).Max() + 1;
                 tools.Add(nt);
                 _toolSel = tools.Count - 1;
@@ -737,7 +682,8 @@ namespace ZCam
                 Rebuild();
             };
             var libRow = new TableLayout { Spacing = Gap };
-            libRow.Rows.Add(new TableRow(L(CamSession.Imperial ? "Inch library" : "Metric library"), new TableCell(libDd, true), addTool));
+            libRow.Rows.Add(new TableRow(L(CamSession.Imperial ? "Inch library" : "Metric library"), new TableCell(catDd, true), null));
+            libRow.Rows.Add(new TableRow(null, new TableCell(libDd, true), addTool));
             outer.Add(libRow);
 
             if (_toolSel >= 0 && _toolSel < tools.Count)
@@ -763,8 +709,20 @@ namespace ZCam
                 var kindDd = new DropDown();
                 foreach (string k in kinds) kindDd.Items.Add(kindLabels[k]);
                 kindDd.SelectedIndex = Math.Max(0, Array.IndexOf(kinds, (string)tl["kind"]));
-                kindDd.SelectedIndexChanged += (s, e) => { tl["kind"] = kinds[kindDd.SelectedIndex]; Save(); Application.Instance.AsyncInvoke(Rebuild); };
+                // Another type of tool goes to that type's category.
+                kindDd.SelectedIndexChanged += (s, e) => { tl["kind"] = kinds[kindDd.SelectedIndex]; tl.Remove("category"); Save(); Application.Instance.AsyncInvoke(Rebuild); };
                 t.AddRow(L("Type"), kindDd);
+                var toolCat = new DropDown { ToolTip = "The category the tool is listed under" };
+                foreach (string c in cats) toolCat.Items.Add(c);
+                toolCat.SelectedIndex = cats.IndexOf(CamSession.ToolCategory(tl));
+                toolCat.SelectedIndexChanged += (s, e) =>
+                {
+                    if (toolCat.SelectedIndex < 0) return;
+                    tl["category"] = cats[toolCat.SelectedIndex];
+                    Save();
+                    Application.Instance.AsyncInvoke(Rebuild);
+                };
+                t.AddRow(L("Category"), toolCat);
                 int lp = CamSession.Imperial ? 4 : 3;
                 string kind = (string)tl["kind"];
                 t.AddRow(L("Number"), Num((int)tl["number"], 0, v => tl["number"] = (int)v, 1, 999));
@@ -1400,7 +1358,7 @@ namespace ZCam
         NumericStepper _stockBox;
 
         /// <summary>Generate (and optionally simulate / post) without freezing Rhino.</summary>
-        void Run(bool simulate, bool post)
+        void Run(bool simulate, bool post, int onlySetup = -1)
         {
             if (_busy) return;
             var doc = Doc;
@@ -1441,20 +1399,9 @@ namespace ZCam
                     CamConduit.Instance.Enabled = true;
                     Rebuild();
                     Redraw();
-                    if (post) SaveGCode();
+                    if (post) SaveGCode(onlySetup);
                 });
             });
-        }
-
-        void SaveGCode()
-        {
-            if (string.IsNullOrEmpty(CamSession.GCode)) return;
-            var dlg = new SaveFileDialog { Title = "Save G-code", FileName = "program.nc" };
-            dlg.Filters.Add(new FileFilter("G-code", ".nc", ".tap", ".gcode", ".txt"));
-            if (dlg.ShowDialog(this) != DialogResult.Ok) return;
-            File.WriteAllText(dlg.FileName, CamSession.GCode);
-            CamSession.Status = $"Saved {CamSession.GCode.Split('\n').Length} lines of G-code to {dlg.FileName}.";
-            _status.Text = CamSession.Status;
         }
     }
 }

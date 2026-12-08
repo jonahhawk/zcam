@@ -61,6 +61,7 @@ pub fn tool_from_lib(l: &LibTool, number: u32, units: Units) -> Tool {
     };
     let name = match l.kind {
         ToolKind::Ball => format!("{d} Ballnose"),
+        ToolKind::Flat if l.flutes >= 3 => format!("{d} Finish End Mill"),
         ToolKind::Flat => format!("{d} End Mill"),
         ToolKind::CornerRadius => format!("{d} R {r}"),
         ToolKind::Drill => format!("{d} Drill"),
@@ -83,6 +84,7 @@ pub fn tool_from_lib(l: &LibTool, number: u32, units: Units) -> Tool {
         neck_dia: 0.0,
         shank_dia: 0.0,
         holder: None,
+        category: Tool::category_for(l.kind, l.dia * k, l.flutes, l.angle).into(),
     }
 }
 
@@ -92,6 +94,7 @@ fn lib_match(t: &Tool, units: Units) -> Option<&'static LibTool> {
     library(units).iter().find(|l| {
         l.kind == t.kind
             && (l.dia * k - t.dia).abs() < 1e-6
+            && (t.kind != ToolKind::Flat || (l.flutes >= 3) == (t.flutes >= 3))
             && (t.kind != ToolKind::CornerRadius || (l.corner_r * k - t.corner_r).abs() < 1e-6)
             && (t.kind != ToolKind::VBit || (l.angle - t.angle).abs() < 1e-6)
     })
@@ -151,9 +154,13 @@ pub fn set_units(job: &mut Job, units: Units) {
         let Some(from) = lib_match(t, old) else { continue };
         // Nearest diameter; a V-bit keeps its angle, a corner-radius mill its radius where possible.
         let cost = |l: &LibTool| (l.dia * k - t.dia).abs() + 0.01 * (l.corner_r * k - t.corner_r).abs() + if t.kind == ToolKind::VBit { (l.angle - t.angle).abs() } else { 0.0 };
-        let Some(to) = library(units).iter().filter(|l| l.kind == t.kind).min_by(|a, b| cost(a).total_cmp(&cost(b))) else { continue };
+        let Some(to) = library(units).iter().filter(|l| l.kind == t.kind && (t.kind != ToolKind::Flat || (l.flutes >= 3) == (t.flutes >= 3))).min_by(|a, b| cost(a).total_cmp(&cost(b))) else { continue };
         let mut n = tool_from_lib(to, t.number, units);
         n.material = t.material;
+        // A category of the user's own choosing stays.
+        if !t.category.is_empty() && t.category != tool_from_lib(from, 0, old).category {
+            n.category = t.category.clone();
+        }
         if t.name != tool_from_lib(from, 0, old).name {
             n.name = t.name.clone();
         }
@@ -205,6 +212,7 @@ pub fn default_op(kind: OpKind, job: &Job) -> Operation {
         name: kind.label().to_string(),
         kind,
         enabled: true,
+        setup: 0,
         tool,
         regions: vec![],
         top_z: top,
@@ -483,6 +491,8 @@ pub fn sample_job() -> Job {
         origin: [0.0; 3],
         holders: vec![Holder::standard()],
         default_holder: 0,
+        setups: vec![Setup::new("Default", [0.0; 3])],
+        machine: String::new(),
     };
     let mut face = default_op(OpKind::Facing, &job);
     face.depth = 0.5;

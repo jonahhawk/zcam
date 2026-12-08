@@ -840,6 +840,7 @@ fn model_levels(b: &mut Builder, tp: &mut Toolpath, tool: &Tool, op: &Operation,
     }
     let last = zs.len().saturating_sub(1);
     let mut above = top;
+    let cut_levels = zs.clone();
     for (lv, z) in zs.into_iter().enumerate() {
         // Everything of the model that stands above this level, and how far each point is from it.
         // With the mesh at hand that is only a first look (at all of the model: what is outside
@@ -868,6 +869,114 @@ fn model_levels(b: &mut Builder, tp: &mut Toolpath, tool: &Tool, op: &Operation,
         }
         contour_op(b, tp, tool, &slice, step, regions, Some(&ModelCut { wall: &wall, exact: exact.as_ref(), closed: closed.as_ref(), level: lv }));
         above = z;
+    }
+    // The levels leave steps on a floor that is not level (sloping, curved, doubly curved): a
+    // last pass takes those down onto the model's own surface.
+    if matches!(op.kind, OpKind::Pocket | OpKind::SpiralPocket) {
+        surface_pass(b, tool, op, step, regions, map, low, &cut_levels);
+    }
+}
+
+/// The last pass of a pocket cut down to the model: the pocket's rings, riding on the model's
+/// surface (the drop-cutter heights of the tool, so nothing is gouged), wherever the level cuts
+/// (`zs`) left something above it. Level floors were finished by their own level and are left
+/// out, so a pocket with level floors only gets no such pass.
+///
+/// The tool is taken two cells fatter (as in `follow_model`): beside an upright wall it stays
+/// up at the wall's height rather than cut into a wall the grid has a cell out of place. Stock to
+/// leave is left on walls and slopes sideways, not on level ground (as on the level floors).
+#[allow(clippy::too_many_arguments)]
+fn surface_pass(b: &mut Builder, tool: &Tool, op: &Operation, step: f64, regions: &[&Shape], map: &Grid, low: f64, zs: &[f64]) {
+    let top = op.top_z;
+    let r = tool.radius();
+    let leave = op.leave_stock.max(0.0);
+    let slack = (map.h * 4.0).min(tool.dia * 0.6);
+    let mut tip = geom::drop_cutter(map, &Tool { dia: tool.dia + slack, ..tool.clone() }, leave);
+    tip.v.par_iter_mut().for_each(|v| *v = (*v - leave).max(low));
+    // Where the surface lies below the level that was cut there (the lowest level not below it).
+    let tol = 0.05;
+    let need: Vec<bool> = tip
+        .v
+        .par_iter()
+        .map(|&t| {
+            if t >= top - tol {
+                return false;
+            }
+            let cut = zs.iter().copied().filter(|&z| z >= t - tol).fold(top, f64::min);
+            cut - t > tol
+        })
+        .collect();
+    if !need.iter().any(|&n| n) {
+        return;
+    }
+    let wanted = |p: &[f64; 3]| {
+        let i = (((p[0] - map.x0) / map.h).round().max(0.0) as usize).min(map.nx - 1);
+        let j = (((p[1] - map.y0) / map.h).round().max(0.0) as usize).min(map.ny - 1);
+        need[j * map.nx + i]
+    };
+    let Some(field) = geom::region_field(regions, r * 2.0 + op.leave_stock + 4.0, 700) else { return };
+    let mut rings: Vec<Vec<Vec<[f64; 2]>>> = vec![];
+    let mut off = r + op.leave_stock;
+    for _ in 0..2000 {
+        let l = geom::contours(&field, off);
+        if l.is_empty() {
+            break;
+        }
+        rings.push(l);
+        off += step;
+    }
+    // From the middle outwards, as the levels are cut.
+    rings.reverse();
+    let hop = step * 3.0;
+    for mut l in rings.into_iter().flatten() {
+        if l.len() < 2 {
+            continue;
+        }
+        if !op.climb {
+            l.reverse();
+        }
+        // The ring on the surface, point by point.
+        let n = l.len();
+        let mut pts: Vec<[f64; 3]> = vec![];
+        for i in 0..n {
+            let (a, c) = (l[i], l[(i + 1) % n]);
+            let m = ((a[0] - c[0]).hypot(a[1] - c[1]) / (tip.h * 0.5)).ceil().max(1.0) as usize;
+            for k in 0..m {
+                let t = k as f64 / m as f64;
+                let (x, y) = (a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t);
+                pts.push([x, y, tip.sample(x, y).min(top)]);
+            }
+        }
+        pts.push(pts[0]);
+        // The stretches of it that have something to cut.
+        let mut runs: Vec<Vec<[f64; 3]>> = vec![];
+        let mut cur: Vec<[f64; 3]> = vec![];
+        for p in &pts {
+            if wanted(p) {
+                cur.push(*p);
+            } else {
+                if cur.len() > 1 {
+                    runs.push(std::mem::take(&mut cur));
+                }
+                cur.clear();
+            }
+        }
+        if cur.len() > 1 {
+            runs.push(cur);
+        }
+        // A stretch that crosses the ring's seam is one stretch.
+        if runs.len() > 1 && wanted(&pts[0]) && runs[0][0] == pts[0] && runs[runs.len() - 1].last() == Some(&pts[0]) {
+            let first = runs.remove(0);
+            runs.last_mut().unwrap().extend(first.into_iter().skip(1));
+        }
+        for run in runs {
+            let len: f64 = run.windows(2).map(|w| (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1])).sum();
+            // Not for a speck.
+            if len < tool.dia * 0.25 {
+                continue;
+            }
+            b.follow(&tip, &simplify3(&run, 0.005), 2.0, hop);
+        }
     }
 }
 
@@ -3275,6 +3384,78 @@ mod tests {
                 println!("{:<36} island: nearest {:.4}, at a side {:.4}, at a corner {:.4} (tool radius {r})", "", off, side, near(10.0, 10.0));
                 assert!((off - r).abs() < 0.012 && (side - r).abs() < 0.012 && (near(10.0, 10.0) - r).abs() < 0.012, "{name}: island {off} {side} {}", near(10.0, 10.0));
             }
+        }
+    }
+
+    /// "Use model" on a pocket whose floor is doubly curved (a bowl): the levels alone would leave
+    /// steps a step-down high; the last pass rides the surface, so the tool gets down onto it
+    /// everywhere, and never into it.
+    #[test]
+    fn pocket_follows_a_curved_floor() {
+        let floor = |x: f64, y: f64| 20.0 + 0.004 * (x * x + y * y);
+        let mut mesh = Mesh::default();
+        let mut quad = |x0: f64, y0: f64, x1: f64, y1: f64, z: &dyn Fn(f64, f64) -> f64, cell: f64| {
+            let (nx, ny) = ((((x1 - x0) / cell).ceil() as usize).max(1), (((y1 - y0) / cell).ceil() as usize).max(1));
+            for j in 0..ny {
+                for i in 0..nx {
+                    let n = mesh.verts.len() as u32;
+                    let (xa, xb) = (x0 + (x1 - x0) * i as f64 / nx as f64, x0 + (x1 - x0) * (i + 1) as f64 / nx as f64);
+                    let (ya, yb) = (y0 + (y1 - y0) * j as f64 / ny as f64, y0 + (y1 - y0) * (j + 1) as f64 / ny as f64);
+                    for (x, y) in [(xa, ya), (xb, ya), (xb, yb), (xa, yb)] {
+                        mesh.verts.push([x as f32, y as f32, z(x, y) as f32]);
+                    }
+                    mesh.tris.push([n, n + 1, n + 2]);
+                    mesh.tris.push([n, n + 2, n + 3]);
+                }
+            }
+        };
+        let flat = |_: f64, _: f64| 30.0;
+        quad(-55.0, -40.0, 55.0, -20.0, &flat, 1.0e9);
+        quad(-55.0, 20.0, 55.0, 40.0, &flat, 1.0e9);
+        quad(-55.0, -20.0, -30.0, 20.0, &flat, 1.0e9);
+        quad(30.0, -20.0, 55.0, 20.0, &flat, 1.0e9);
+        quad(-30.0, -20.0, 30.0, 20.0, &floor, 0.5);
+        mesh.compute_bounds();
+        for spiral in [false, true] {
+            let mut job = data::sample_job();
+            job.stock.min = [-55.0, -55.0, 0.0];
+            job.stock.size = [110.0, 110.0, 30.0];
+            job.tools[0].dia = 6.35;
+            job.regions.clear();
+            job.regions.push(Shape { name: "P".into(), kind: ShapeKind::Rect { w: 60.0, h: 40.0, r: 0.0 }, cx: 0.0, cy: 0.0, angle: 0.0, pts: vec![] });
+            let map = part_map(&job, &mesh);
+            let ctx = Context { job: &job, part_map: Some(&map), part_mesh: Some(&mesh) };
+            let mut op = data::default_op(OpKind::Pocket, &job);
+            op.tool = 0;
+            op.regions = vec![0];
+            op.top_z = 30.0;
+            op.step_down = 3.0;
+            op.use_model = true;
+            op.spiral = spiral;
+            let tp = generate(&ctx, &op);
+            assert!(tp.warnings.is_empty(), "{:?}", tp.warnings);
+            let r = 6.35 * 0.5;
+            let pts = cut_points(&tp.moves);
+            // Never into the floor: a flat tool touches first at its rim (the part of it over the floor).
+            for p in &pts {
+                let high = (0..64)
+                    .map(|k| std::f64::consts::TAU * k as f64 / 64.0)
+                    .map(|a| (p[0] + r * a.cos(), p[1] + r * a.sin()))
+                    .filter(|(x, y)| x.abs() <= 30.0 && y.abs() <= 20.0)
+                    .map(|(x, y)| floor(x, y))
+                    .fold(floor(p[0], p[1]), f64::max);
+                // (The levels themselves take the model 0.02 above a level as not in the way.)
+                assert!(p[2] >= high - 0.06, "spiral {spiral}: into the floor at {p:?} (floor {high})");
+            }
+            // Down onto it all over (the levels alone stop up to 3 above it).
+            let mut worst: f64 = 0.0;
+            for q in [[0.0, 0.0], [15.0, 8.0], [-20.0, -10.0], [22.0, -12.0], [-8.0, 14.0], [24.0, 14.0]] {
+                let d = (q[0] as f64).hypot(q[1]) + 2.0 + r + 0.5;
+                let low = pts.iter().filter(|p| (p[0] - q[0]).hypot(p[1] - q[1]) <= 2.0).map(|p| p[2]).fold(f64::MAX, f64::min);
+                worst = worst.max(low - (20.0 + 0.004 * d * d));
+                assert!(low <= 20.0 + 0.004 * d * d + 0.1, "spiral {spiral}: {low} at {q:?}, the surface is not reached");
+            }
+            println!("spiral {spiral}: {} moves, worst {worst:.3} above the reachable surface", tp.moves.len());
         }
     }
 

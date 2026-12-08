@@ -30,10 +30,22 @@ namespace ZCam
 
         protected override LoadReturnCode OnLoad(ref string errorMessage)
         {
-            // The ZCAM panel: Rhino docks or floats it and remembers where it was.
+            // The ZCAM panel: Rhino docks or floats it. It is opened again when Rhino starts, where
+            // and as big as it was (PanelPlacement), if it was open when Rhino closed.
             Rhino.UI.Panels.RegisterPanel(this, typeof(CamForm), "ZCAM", System.Drawing.SystemIcons.Application, Rhino.UI.PanelType.System);
-            RhinoDoc.EndOpenDocument += (s, e) => { CamSession.Job = null; CamSession.NotifyChanged(); };
-            RhinoDoc.NewDocument += (s, e) => { CamSession.Job = null; CamSession.NotifyChanged(); };
+            RhinoApp.Closing += (s, e) => PanelPlacement.Remember();
+            RhinoApp.Initialized += (s, e) => PanelPlacement.RestoreWhenIdle();
+            // Another document: the job, its toolpaths and its G-code go, and the panel shows the
+            // new document's own (an empty job in a new file). Importing into a document keeps its job.
+            RhinoDoc.EndOpenDocument += (s, e) =>
+            {
+                if (e.Merge || e.Reference) return;
+                // A new file is read from its template: that is not opening a file.
+                if (string.IsNullOrEmpty(e.Document?.Path)) CamSession.Forget();
+                else CamSession.Opened(e.Document);
+            };
+            RhinoDoc.NewDocument += (s, e) => CamSession.Forget();
+            RhinoDoc.CloseDocument += (s, e) => { if (e.DocumentSerialNumber == CamSession.DocSerial) CamSession.Forget(); };
             // Editing, moving, deleting or restoring an object the job uses marks its operations for regeneration.
             RhinoDoc.ReplaceRhinoObject += (s, e) => CamSession.GeometryChanged(e.ObjectId);
             RhinoDoc.DeleteRhinoObject += (s, e) => CamSession.GeometryChanged(e.ObjectId);
@@ -50,6 +62,12 @@ namespace ZCam
 
         protected override Result RunCommand(RhinoDoc doc, RunMode mode)
         {
+            return Open(doc) ? Result.Success : Result.Failure;
+        }
+
+        /// <summary>Start the engine for the document and show the panel.</summary>
+        public static bool Open(RhinoDoc doc)
+        {
             try
             {
                 CamSession.Ensure(doc);
@@ -57,12 +75,12 @@ namespace ZCam
             catch (Exception ex)
             {
                 RhinoApp.WriteLine("ZCAM: the machining engine could not start: " + ex.Message);
-                return Result.Failure;
+                return false;
             }
             CamForm.ShowWindow();
             CamConduit.Instance.Enabled = true;
             doc.Views.Redraw();
-            return Result.Success;
+            return true;
         }
     }
 
@@ -93,7 +111,8 @@ namespace ZCam
         }
     }
 
-    /// <summary>Pick the point in the model that is X0 Y0 Z0 in the program.</summary>
+    /// <summary>Pick the work zero of the setup being worked in: the point in the model that is
+    /// X0 Y0 Z0 in its program.</summary>
     public class ZCamSetOriginCommand : Command
     {
         public override string EnglishName => "ZCAMSetOrigin";
@@ -101,15 +120,57 @@ namespace ZCam
         protected override Result RunCommand(RhinoDoc doc, RunMode mode)
         {
             CamSession.Ensure(doc);
-            Result r = RhinoGet.GetPoint("Program origin (X0 Y0 Z0)", false, out Point3d p);
+            string title = CamSession.SetupTitle(CamSession.SelectedSetup);
+            Result r = RhinoGet.GetPoint("Work zero of " + title + " (X0 Y0 Z0)", false, out Point3d p);
             if (r != Result.Success) return r;
             double s = CamSession.Scale(doc);
             var o = CamSession.Origin();
             o[0] = p.X * s;
             o[1] = p.Y * s;
             o[2] = p.Z * s;
+            // A flat drawing's stock (and the operations that start at its top) sits at the first setup's zero.
+            CamSession.StockFromModel(doc, CamSession.Offset("stock_margin"), CamSession.Offset("stock_top"));
             CamSession.Save(doc);
-            CamSession.Status = "Program origin set: the G-code is written from that point. Post again.";
+            CamSession.Status = "Work zero of " + title + " set: its G-code is written from that point. Post again.";
+            CamSession.NotifyChanged();
+            doc.Views.Redraw();
+            return Result.Success;
+        }
+    }
+
+    /// <summary>Pick the job's fixtures (clamps, vises): every operation keeps away from them.</summary>
+    public class ZCamPickFixturesCommand : Command
+    {
+        public override string EnglishName => "ZCAMPickFixtures";
+
+        protected override Result RunCommand(RhinoDoc doc, RunMode mode)
+        {
+            CamSession.Ensure(doc);
+            var go = new GetObject();
+            go.SetCommandPrompt("Select the fixtures (clamps, vises) every operation keeps away from");
+            go.GeometryFilter = ObjectType.Surface | ObjectType.PolysrfFilter | ObjectType.Brep | ObjectType.Extrusion | ObjectType.Mesh | ObjectType.SubD;
+            go.SubObjectSelect = false;
+            go.GroupSelect = true;
+            go.EnablePreSelect(true, true);
+            go.GetMultiple(1, 0);
+            if (go.CommandResult() != Result.Success) return go.CommandResult();
+            if (!(CamSession.Job["rhino_fixtures"] is JsonArray list))
+            {
+                list = new JsonArray();
+                CamSession.Job["rhino_fixtures"] = list;
+            }
+            int n = 0;
+            foreach (ObjRef r in go.Objects())
+            {
+                string id = r.ObjectId.ToString();
+                if (list.Any(x => (string)x == id)) continue;
+                list.Add(id);
+                n++;
+            }
+            doc.Objects.UnselectAll();
+            CamSession.Save(doc);
+            CamSession.UpdateStale();
+            CamSession.Status = $"{n} fixture object(s) added: every operation keeps away from them. Generate again.";
             CamSession.NotifyChanged();
             doc.Views.Redraw();
             return Result.Success;
@@ -130,27 +191,21 @@ namespace ZCam
                 return Result.Nothing;
             }
             var go = new GetObject();
-            go.SetCommandPrompt("Select closed curves or surface edges to limit " + (string)CamSession.SelectedOpJson["name"]);
-            go.GeometryFilter = ObjectType.Curve | ObjectType.EdgeFilter;
-            go.GeometryAttributeFilter = GeometryAttributeFilter.ClosedCurve;
+            go.SetCommandPrompt("Select closed curves, edges that form a loop, or faces to limit " + (string)CamSession.SelectedOpJson["name"]);
+            go.GeometryFilter = ObjectType.Curve | ObjectType.EdgeFilter | ObjectType.Surface;
             go.SubObjectSelect = true;
             go.GroupSelect = true;
             go.EnablePreSelect(true, true);
             go.GetMultiple(1, 0);
             if (go.CommandResult() != Result.Success) return go.CommandResult();
             int n = 0;
-            foreach (ObjRef r in go.Objects())
-            {
-                var crv = r.Curve();
-                if (crv == null || !crv.IsClosed) continue;
-                bool edge = r.Edge() != null;
-                string key = edge ? $"{r.ObjectId}:{r.GeometryComponentIndex.Index}" : r.ObjectId.ToString();
-                string name = edge ? $"Edge {r.GeometryComponentIndex.Index}" : $"Boundary {CamSession.Regions.Count + 1}";
-                int idx = CamSession.AddRegion(CamSession.RegionFromCurve(doc, crv, name, key));
+            // Edges are joined into loops; a face gives its outline and holes. Only closed loops limit.
+            foreach (int idx in CamSession.AddPicked(doc, go.Objects(), true))
                 if (CamSession.AddLimitToSelectedOp(idx)) n++;
-            }
             CamSession.Save(doc);
-            CamSession.Status = $"{(string)CamSession.SelectedOpJson["name"]} is now limited by {n} more curve(s).";
+            CamSession.Status = n > 0
+                ? $"{(string)CamSession.SelectedOpJson["name"]} is now limited by {n} more curve(s)."
+                : "Nothing added: the picked curves or edges do not form a closed loop.";
             CamSession.NotifyChanged();
             doc.Views.Redraw();
             return Result.Success;
@@ -267,27 +322,19 @@ namespace ZCam
                 return Result.Nothing;
             }
             var go = new GetObject();
-            go.SetCommandPrompt("Select curves or surface edges for " + (string)CamSession.SelectedOpJson["name"]);
-            go.GeometryFilter = ObjectType.Curve | ObjectType.EdgeFilter;
+            go.SetCommandPrompt("Select curves, surface edges or faces for " + (string)CamSession.SelectedOpJson["name"]);
+            go.GeometryFilter = ObjectType.Curve | ObjectType.EdgeFilter | ObjectType.Surface;
             go.SubObjectSelect = true;
             go.GroupSelect = true;
             go.EnablePreSelect(true, true);
             go.GetMultiple(1, 0);
             if (go.CommandResult() != Result.Success) return go.CommandResult();
-            int n = 0;
-            foreach (ObjRef r in go.Objects())
-            {
-                var crv = r.Curve();
-                if (crv == null) continue;
-                bool edge = r.Edge() != null;
-                string key = edge ? $"{r.ObjectId}:{r.GeometryComponentIndex.Index}" : r.ObjectId.ToString();
-                string name = edge ? $"Edge {r.GeometryComponentIndex.Index}" : (r.Object()?.Attributes.Name is string s && s.Length > 0 ? s : $"Curve {CamSession.Regions.Count + 1}");
-                int idx = CamSession.AddRegion(CamSession.RegionFromCurve(doc, crv, name, key));
-                CamSession.AddRegionToSelectedOp(idx);
-                n++;
-            }
+            // Edges that meet end to end are joined into one loop or chain; a face gives its outline and holes.
+            var added = CamSession.AddPicked(doc, go.Objects(), false);
+            foreach (int idx in added) CamSession.AddRegionToSelectedOp(idx);
+            int open = added.Count(i => !CamSession.RegionClosed((JsonObject)CamSession.Regions[i]));
             CamSession.Save(doc);
-            CamSession.Status = $"Added {n} curve(s) to {(string)CamSession.SelectedOpJson["name"]}.";
+            CamSession.Status = $"Added {added.Count} curve(s) to {(string)CamSession.SelectedOpJson["name"]}" + (open > 0 ? $": {open} not closed (their ends do not meet)." : ".");
             CamSession.NotifyChanged();
             doc.Views.Redraw();
             return Result.Success;

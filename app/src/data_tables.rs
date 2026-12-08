@@ -95,6 +95,16 @@ const fn vbit(dia: f64, flute_len: f64, angle: f64) -> LibTool {
     LibTool { kind: VBit, dia, corner_r: 0.0, flute_len, flutes: 2, angle }
 }
 
+/// A finishing end mill: four flutes.
+const fn finish(dia: f64, flute_len: f64) -> LibTool {
+    LibTool { kind: Flat, dia, corner_r: 0.0, flute_len, flutes: 4, angle: 90.0 }
+}
+
+/// A T-slot cutter: the disc's diameter and thickness.
+const fn tslot(dia: f64, thick: f64) -> LibTool {
+    LibTool { kind: TSlot, dia, corner_r: 0.0, flute_len: thick, flutes: 4, angle: 90.0 }
+}
+
 pub static TOOL_LIBRARY: &[LibTool] = &[
     lib(Ball, 0.5, 0.25, 1.5, 2),
     lib(Ball, 0.6, 0.3, 1.5, 2),
@@ -196,6 +206,26 @@ pub static TOOL_LIBRARY: &[LibTool] = &[
     vbit(12.0, 10.0, 60.0),
     vbit(3.0, 6.0, 30.0),
     vbit(6.0, 10.0, 30.0),
+    finish(1.0, 2.5),
+    finish(1.5, 3.0),
+    finish(2.0, 5.0),
+    finish(3.0, 7.5),
+    finish(4.0, 10.0),
+    finish(5.0, 12.5),
+    finish(6.0, 15.0),
+    finish(8.0, 20.0),
+    finish(10.0, 25.0),
+    finish(12.0, 30.0),
+    finish(16.0, 40.0),
+    finish(20.0, 50.0),
+    finish(25.0, 62.5),
+    tslot(11.0, 3.5),
+    tslot(12.5, 6.0),
+    tslot(16.0, 8.0),
+    tslot(18.0, 8.0),
+    tslot(21.0, 9.0),
+    tslot(25.0, 11.0),
+    tslot(32.0, 14.0),
 ];
 
 /// One imperial tool: diameter and corner radius in 64ths of an inch, flute length 2.5 x diameter.
@@ -284,4 +314,21 @@ pub static TOOL_LIBRARY_INCH: &[LibTool] = &[
     vbit(0.5, 0.5, 60.0),
     vbit(0.125, 0.25, 30.0),
     vbit(0.25, 0.5, 30.0),
+    finish(4.0 / 64.0, 4.0 / 64.0 * 2.5),
+    finish(6.0 / 64.0, 6.0 / 64.0 * 2.5),
+    finish(8.0 / 64.0, 8.0 / 64.0 * 2.5),
+    finish(12.0 / 64.0, 12.0 / 64.0 * 2.5),
+    finish(16.0 / 64.0, 16.0 / 64.0 * 2.5),
+    finish(20.0 / 64.0, 20.0 / 64.0 * 2.5),
+    finish(24.0 / 64.0, 24.0 / 64.0 * 2.5),
+    finish(32.0 / 64.0, 32.0 / 64.0 * 2.5),
+    finish(40.0 / 64.0, 40.0 / 64.0 * 2.5),
+    finish(48.0 / 64.0, 48.0 / 64.0 * 2.5),
+    finish(64.0 / 64.0, 64.0 / 64.0 * 2.5),
+    tslot(0.375, 0.09375),
+    tslot(0.5, 0.125),
+    tslot(0.625, 0.15625),
+    tslot(0.75, 0.1875),
+    tslot(1.0, 0.25),
+    tslot(1.25, 0.3125),
 ];

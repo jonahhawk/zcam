@@ -104,6 +104,42 @@ pub struct Tool {
     /// The holder this tool sits in (index into the job's holders); none: the job's default holder.
     #[serde(default)]
     pub holder: Option<usize>,
+    /// The library category the tool is listed under (see `TOOL_CATEGORIES`); empty: worked out
+    /// from its type and size.
+    #[serde(default)]
+    pub category: String,
+}
+
+/// The tool library's categories, in the order they are listed.
+#[allow(dead_code)]
+pub const TOOL_CATEGORIES: [&str; 9] = ["Flat / Roughing", "Flat / Finish", "Ball", "V-Groove", "T-Slot", "Carving", "Engraving", "Corner Radius", "Drill"];
+
+impl Tool {
+    /// The category a tool of this type and size belongs to (`dia` in mm): flat mills with three
+    /// or more flutes finish, with fewer they rough; ball mills up to 1/8 inch carve; V-bits of
+    /// 30 degrees or less engrave.
+    pub fn category_for(kind: ToolKind, dia: f64, flutes: u32, angle: f64) -> &'static str {
+        match kind {
+            ToolKind::Flat if flutes >= 3 => "Flat / Finish",
+            ToolKind::Flat => "Flat / Roughing",
+            ToolKind::Ball if dia <= 3.2 => "Carving",
+            ToolKind::Ball => "Ball",
+            ToolKind::VBit if angle <= 30.0 => "Engraving",
+            ToolKind::VBit => "V-Groove",
+            ToolKind::TSlot => "T-Slot",
+            ToolKind::CornerRadius => "Corner Radius",
+            ToolKind::Drill => "Drill",
+        }
+    }
+    /// The category the tool is listed under: its own, else the one of its type and size.
+    #[allow(dead_code)]
+    pub fn category(&self) -> &str {
+        if self.category.is_empty() {
+            Tool::category_for(self.kind, self.dia, self.flutes, self.angle)
+        } else {
+            &self.category
+        }
+    }
 }
 
 /// A collet nut / tool holder: a taper from `nose_dia` (at the tool) up to `body_dia` over
@@ -443,6 +479,9 @@ pub struct Operation {
     pub name: String,
     pub kind: OpKind,
     pub enabled: bool,
+    /// The setup the operation belongs to (index into the job's setups).
+    #[serde(default)]
+    pub setup: usize,
     pub tool: usize,
     pub regions: Vec<usize>,
     /// Z where cutting starts (top of the material for this operation).
@@ -805,6 +844,42 @@ impl PostKind {
     }
 }
 
+/// A group of operations machined in one clamping, with its own work zero: the point in the
+/// model that is X0 Y0 Z0 in its program, the direction of the program's X axis, and the work
+/// offset the machine keeps that zero in.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Setup {
+    pub name: String,
+    /// The work zero in the model's coordinates (mm).
+    #[serde(default)]
+    pub origin: [f64; 3],
+    /// The program's X axis, in degrees from the model's X axis, turned about Z.
+    #[serde(default)]
+    pub rotation: f64,
+    /// The work offset: 54 to 59 (G54 to G59).
+    #[serde(default = "default_wcs")]
+    pub wcs: u32,
+}
+
+fn default_wcs() -> u32 {
+    54
+}
+
+impl Setup {
+    pub fn new(name: &str, origin: [f64; 3]) -> Setup {
+        Setup { name: name.into(), origin, rotation: 0.0, wcs: 54 }
+    }
+    /// A point of the model in this setup's program coordinates (mm).
+    pub fn to_work(&self, p: [f64; 3]) -> [f64; 3] {
+        let (sn, cs) = self.rotation.to_radians().sin_cos();
+        let (dx, dy) = (p[0] - self.origin[0], p[1] - self.origin[1]);
+        [dx * cs + dy * sn, dy * cs - dx * sn, p[2] - self.origin[2]]
+    }
+    pub fn wcs_code(&self) -> String {
+        format!("G{}", self.wcs.clamp(54, 59))
+    }
+}
+
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Job {
     pub units: Units,
@@ -831,9 +906,28 @@ pub struct Job {
     pub holders: Vec<Holder>,
     #[serde(default)]
     pub default_holder: usize,
+    /// The setups, in machining order. Every operation belongs to one (`Operation::setup`). A job
+    /// from before setups existed has none: it is one setup with its zero at `origin`.
+    #[serde(default)]
+    pub setups: Vec<Setup>,
+    /// The machine's name (for the operator; the post decides the G-code).
+    #[serde(default)]
+    pub machine: String,
 }
 
 impl Job {
+    /// The setups as they are machined: the job's own, or the single one of an older job.
+    pub fn setup_list(&self) -> Vec<Setup> {
+        if self.setups.is_empty() {
+            vec![Setup::new("Default", self.origin)]
+        } else {
+            self.setups.clone()
+        }
+    }
+    /// The setup an operation is machined in (one that names a setup that is gone: the last).
+    pub fn setup_index(&self, op: &Operation) -> usize {
+        op.setup.min(self.setups.len().max(1) - 1)
+    }
     /// The holder a tool sits in: its own, else the job's default one.
     pub fn holder_of(&self, tool: &Tool) -> Option<&Holder> {
         tool.holder.and_then(|i| self.holders.get(i)).or_else(|| self.holders.get(self.default_holder))
